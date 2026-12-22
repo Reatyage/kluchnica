@@ -27,3 +27,9 @@
 
 ## 📱 Поддержка
 iOS 14+ (Safari), Android 8+ (Chrome), современные десктопные браузеры.
+## 📸 Скриншоты
+
+| | | |
+|:---:|:---:|:---:|
+| ![Сегодня](screenshots/home.png)<br>**Сегодня: план и KPI** | ![Объекты](screenshots/objects.png)<br>**Объекты: фильтры и карточки** | ![Клиенты](screenshots/clients.png)<br>**Клиенты: контакты и подборка** |
+| ![Календарь](screenshots/calendar.png)<br>**Календарь: неделя и напоминания** | ![Сделки](screenshots/deals.png)<br>**Сделки: этапы и деньги** | ![Аналитика](screenshots/analytics.png)<br>**Аналитика: комиссии и расходы** |
