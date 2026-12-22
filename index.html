@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ключница">
+<meta name="description" content="Ключница — CRM риелтора: объекты с фото и картой, клиенты, показы, сделки, аналитика, напоминания. iPhone и Android, бесплатно, без App Store.">
+<title>Ключница — CRM риелтора</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--card2:#f5f6f8;--card3:#eef0f3;--line:#e8eaee;--line2:#dcdfe4;--text:#21201f;--t2:#6d737a;--t3:#9aa0a6;--yel:#ffdb4d;--yel2:#ffc93c;--yelt:#fff6d8;--green:#1e7e3e;--greent:#e6f4ea;--red:#d93025;--redt:#fce8e6;--amber:#9a6b00;--ambert:#fff4d6;--blue:#2b6cd4;--bluet:#e8f0fe;--vio:#6b5bd2;--viot:#edebfe;--r:20px;--rs:12px;--sh:0 1px 2px rgba(33,32,31,.04),0 8px 24px -14px rgba(33,32,31,.10);--sh2:0 2px 6px rgba(33,32,31,.06),0 20px 48px -20px rgba(33,32,31,.22);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--font:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fff}
+@supports(height:100dvh){html,body{height:100dvh}}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+#app{height:100%;min-height:0}
+::selection{background:var(--yelt)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;font-size:14px;color:var(--text);background:var(--card2);border:1.5px solid transparent;border-radius:var(--rs);padding:11px 13px;outline:none;width:100%;min-width:0;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--yel);box-shadow:0 0 0 4px rgba(255,219,77,.25)}
+input::placeholder,textarea::placeholder{color:var(--t3)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236d737a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:34px}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--t2);margin:0 0 6px}
+:focus-visible{outline:2px solid var(--yel2);outline-offset:2px}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font-size:14px;font-weight:600;line-height:1;border-radius:var(--rs);border:1.5px solid var(--line2);background:#fff;color:var(--text);white-space:nowrap;text-decoration:none;min-width:0;transition:box-shadow .15s,background .15s,border-color .15s,transform .1s}
+.btn:hover{box-shadow:var(--sh);border-color:var(--t3)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--yel);border-color:var(--yel);color:var(--text)}
+.btn.pri:hover{background:var(--yel2);border-color:var(--yel2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--text)}
+.btn.ghost:hover{background:var(--card3);border-color:transparent;box-shadow:none}
+.btn.danger{color:var(--red);border-color:#f4c7c3;background:#fff}
+.btn.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn.icon{width:38px;height:38px;padding:0;border-radius:11px;flex:0 0 38px}
+.btn.icon.sm{width:32px;height:32px;flex:0 0 32px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;font-size:13px;font-weight:600;border-radius:999px;border:none;background:var(--card3);color:var(--t2);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--text);color:#fff}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;line-height:1;white-space:nowrap;flex:0 0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.muted{color:var(--t2)}.dim{color:var(--t3)}
+.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.grow{flex:1;min-width:0}
+.sep{height:1px;background:var(--line);margin:16px 0}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{transform:translateX(48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes isl{0%{transform:translate(-50%,-72px) scale(.85);opacity:0}60%{transform:translate(-50%,4px) scale(1.02);opacity:1}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+@keyframes grow{from{width:0}}
+.up{animation:up .35s cubic-bezier(.2,.7,.2,1) both}
+.shell{display:flex;height:100%;min-height:0}
+.side{width:240px;flex:0 0 240px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:calc(14px + var(--sat)) 12px 12px;overflow-y:auto;min-height:0}
+.logo{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;height:42px;padding:0 12px;border-radius:12px;font-weight:600;font-size:14px;color:var(--t2);text-align:left}
+.nav button.on{background:var(--yelt);color:var(--text)}
+.nav .cnt{margin-left:auto;font-size:11px;font-weight:700;color:var(--t2);background:var(--card3);padding:2px 8px;border-radius:999px}
+.side .foot{margin-top:auto;padding:14px 10px 4px;font-size:11px;color:var(--t3);line-height:1.6}
+.side .foot b{color:var(--green)}
+.main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;height:100%}
+.top{height:calc(58px + var(--sat));padding-top:var(--sat);flex:0 0 auto;display:flex;align-items:center;gap:8px;padding-left:20px;padding-right:20px;background:#fff;border-bottom:1px solid var(--line2);z-index:20}
+.search{position:relative;flex:1 1 auto;min-width:0;max-width:430px}
+.search input{padding-left:38px;background:#eef0f3;color:var(--text)}
+.search input::placeholder{color:var(--t2)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t2)}
+.acts{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
+.bell{position:relative}
+.bell .bdg{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.avat{width:36px;height:36px;border-radius:11px;background:var(--yel);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 36px}
+.demobar{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 20px;background:var(--ambert);border-bottom:1px solid #f0e2bf;font-size:12.5px;color:var(--amber);font-weight:600}
+#view{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:24px 26px calc(48px + var(--sab));overscroll-behavior:contain}
+.vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.vhead h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.vhead p{color:var(--t2);font-size:13px;margin-top:4px;max-width:62ch}
+.hello{padding:24px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);margin-bottom:16px;position:relative;overflow:hidden}
+.hello::after{content:'';position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,219,77,.35),transparent 65%);pointer-events:none}
+.hello h2{font-size:24px;font-weight:800;letter-spacing:-.02em;position:relative}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative}
+.kpi{background:var(--card2);border-radius:16px;padding:12px 16px;flex:1 1 130px;min-width:0}
+.kpi.hot{background:var(--yelt)}
+.kpi b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.kpi span{font-size:11px;color:var(--t2);font-weight:600}
+.onb{padding:20px;margin-bottom:16px}
+.onb .bar{height:8px;border-radius:6px;background:var(--card3);overflow:hidden;margin:12px 0 16px}
+.onb .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--yel),var(--yel2));animation:grow .7s both}
+.ostep{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card2);margin-bottom:8px;min-width:0}
+.ostep.done{background:var(--greent)}
+.ostep .n{width:30px;height:30px;border-radius:10px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:#fff;border:1.5px solid var(--line2)}
+.ostep.done .n{background:var(--green);border-color:var(--green);color:#fff}
+.ostep b{display:block;font-size:13.5px;font-weight:700}
+.ostep p{font-size:12px;color:var(--t2)}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+.panel{padding:18px;min-width:0}
+.panel h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.panel h3 .sub{font-size:12px;font-weight:500;color:var(--t3)}
+.erow{display:grid;grid-template-columns:50px minmax(0,1fr) 32px;gap:10px;align-items:start;padding:11px 10px;border-radius:14px;cursor:pointer}
+.erow .tm{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.35;padding-top:1px}
+.erow .tm small{display:block;font-size:11px;color:var(--t3);font-weight:600;line-height:1.2}
+.erow .bd{min-width:0}
+.erow .tt{display:block;font-weight:600;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.erow.done .tt{text-decoration:line-through;color:var(--t3)}
+.erow .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--t2);line-height:1.3}
+.erow .meta .m{white-space:normal;overflow-wrap:anywhere}
+.evtype{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;line-height:1;flex:0 0 auto}
+.evrow{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;border-radius:14px;cursor:pointer;min-width:0}
+.evrow .tt{font-weight:600;font-size:14px}
+.evrow .mt{font-size:12px;color:var(--t2)}
+.noteitem{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card2);margin-bottom:8px;font-size:13px}
+.noteitem button{color:var(--t3);flex:0 0 auto}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar select{width:auto;min-width:126px;height:36px;padding:0 30px 0 12px;font-size:13px;border-radius:10px}
+.hint{font-size:12px;color:var(--t3);margin:-6px 0 12px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(246px,1fr));gap:14px}
+.ogrid.list{grid-template-columns:1fr}
+.ocard{position:relative;overflow:hidden;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);transition:transform .16s,box-shadow .16s;min-width:0}
+.ocard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.ocard.dragover{border-color:var(--yel2);box-shadow:0 0 0 4px rgba(255,219,77,.35)}
+.ocard .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--card3)}
+.ocard .ph svg,.ocard .ph img{width:100%;height:100%;display:block;object-fit:cover}
+.ocard .st{position:absolute;top:10px;left:10px}
+.ocard .st .tag{background:#fff}
+.ocard .gal{position:absolute;bottom:10px;right:10px;background:rgba(33,32,31,.78);color:#fff;font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;display:flex;gap:5px;align-items:center}
+.ocard .mapbtn{position:absolute;bottom:10px;left:10px;background:#fff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;display:flex;gap:5px;align-items:center;box-shadow:var(--sh)}
+.ocard .bd{padding:13px 15px 15px;min-width:0}
+.ocard .pr{font-weight:800;font-size:17px;letter-spacing:-.02em}
+.ocard .ad{font-weight:500;font-size:13px;color:var(--t2);margin-top:2px}
+.ocard .mt{font-size:12px;color:var(--t3);margin-top:5px}
+.ocard .sel{position:absolute;top:10px;right:10px;z-index:2;width:26px;height:26px;border-radius:50%;border:none;background:#fff;color:transparent;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.ocard .sel.on{background:var(--yel);color:var(--text)}
+.ocard .grip{position:absolute;top:12px;right:44px;z-index:2;color:#fff;background:rgba(33,32,31,.55);border-radius:8px;padding:3px;cursor:grab}
+.ogrid.list .ocard{display:flex}.ogrid.list .ph{flex:0 0 220px;aspect-ratio:auto}.ogrid.list .bd{flex:1}
+.bulkbar{position:sticky;bottom:12px;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--text);color:#fff;box-shadow:var(--sh2);margin-top:16px;flex-wrap:wrap;animation:pop .25s both}
+.bulkbar select{width:auto;height:34px;background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+.bulkbar select option{color:var(--text)}
+.bulkbar .btn{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+.empty{padding:34px 20px;text-align:center;color:var(--t2);border:1.5px dashed var(--line2);border-radius:var(--r);background:rgba(255,255,255,.6)}
+.empty b{display:block;font-size:15px;font-weight:700;color:var(--text);margin-bottom:5px}
+.empty p{font-size:13px;max-width:46ch;margin:0 auto}
+.empty .row{justify-content:center;margin-top:14px;flex-wrap:wrap}
+.empty .ic{width:44px;height:44px;border-radius:14px;background:var(--yelt);color:var(--text);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.clist{display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;flex-direction:column;align-items:stretch;gap:11px;padding:14px 16px;cursor:pointer;min-width:0}
+.crow .hd{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.crow .av{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:0 0 42px}
+.crow .ci{flex:1 1 auto;min-width:0}
+.crow .nm{display:block;font-weight:700;font-size:15px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.crow .mt{display:block;font-size:12px;color:var(--t2);margin-top:3px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.ccontacts{display:flex;flex-wrap:wrap;gap:8px}
+.cbtn2{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:var(--card2);font-size:13px;font-weight:600;color:var(--text);text-decoration:none}
+.cbtn2:hover{background:var(--yelt)}
+.cbtn2 svg{color:var(--t2);flex:0 0 auto}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.thumb{position:relative;width:78px;height:58px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card3)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:6px;background:rgba(33,32,31,.72);color:#fff;display:flex;align-items:center;justify-content:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:16px}
+.day{padding:10px 4px;border-radius:16px;border:none;background:#fff;box-shadow:var(--sh);text-align:center;cursor:pointer;min-width:0}
+.day.on{background:var(--text);color:#fff}
+.day.on .dw,.day.on .dc{color:rgba(255,255,255,.6)}
+.day .dw{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase}
+.day .dn{font-weight:800;font-size:17px;margin:2px 0}
+.day .dc{font-size:10px;color:var(--t2);font-weight:600}
+.day.today .dn{color:var(--amber)}.day.today.on .dn{color:var(--yel)}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.kcol{border-radius:var(--r);background:var(--card2);padding:12px;min-height:170px;min-width:0}
+.kcol.over{background:var(--yelt);box-shadow:0 0 0 3px rgba(255,219,77,.5)}
+.kcol h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:3px}
+.kcol .sum{font-size:11px;color:var(--t3);margin-bottom:10px;font-weight:600}
+.kcol .none{font-size:12px;color:var(--t3);padding:10px 4px}
+.kcard{padding:12px 13px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);margin-bottom:9px;cursor:grab}
+.kcard .t{font-weight:700;font-size:13px}
+.kcard .m{font-size:11px;color:var(--t2);margin-top:3px}
+.kcard .c{font-weight:800;font-size:13px;color:var(--green);margin-top:6px}
+.hbar{margin-bottom:12px}
+.hbar .lb{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:5px}
+.hbar .lb b{color:var(--text);flex:0 0 auto}
+.hbar .tr{height:8px;border-radius:6px;background:var(--card3);overflow:hidden}
+.hbar .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--yel),var(--yel2))}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--t2)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.scrim{position:fixed;inset:0;background:rgba(33,32,31,.45);z-index:40;animation:up .2s both}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:#fff;border-left:1px solid var(--line);box-shadow:var(--sh2);z-index:41;display:flex;flex-direction:column;animation:slideL .3s both}
+.drawer .dh{display:flex;align-items:flex-start;gap:10px;padding:calc(14px + var(--sat)) 20px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.drawer .dh h3{font-size:17px;font-weight:800;flex:1;min-width:0;line-height:1.3;white-space:normal;overflow-wrap:anywhere;padding-top:6px}
+.drawer .db{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:20px;overscroll-behavior:contain}
+.modal{position:fixed;inset:0;z-index:42;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{width:min(660px,100%);max-height:min(88vh,860px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#fff;border-radius:24px;box-shadow:var(--sh2);animation:pop .28s both}
+.modal .box.wide{width:min(880px,100%)}
+.modal .mh{display:flex;align-items:flex-start;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.modal .mh h3{font-size:17px;font-weight:800;flex:1;min-width:0;line-height:1.3;white-space:normal;overflow-wrap:anywhere;padding-top:6px}
+.modal .mb{padding:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fgrid .full{grid-column:1/-1}
+.setrow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:var(--card2);margin-bottom:9px;min-width:0}
+.setrow b{font-size:13px;font-weight:600;display:block}
+.setrow p{font-size:12px;color:var(--t2)}
+.setrow select{flex:0 0 auto;width:auto;padding-right:36px}
+.switch{width:46px;height:27px;border-radius:999px;background:var(--line2);position:relative;flex:0 0 46px;transition:background .2s}
+.switch:after{content:'';position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch.on{background:var(--green)}.switch.on:after{left:21px}
+.step{display:flex;gap:13px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--card2);margin-bottom:9px}
+.step .n{width:30px;height:30px;border-radius:10px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:var(--yel);color:var(--text)}
+.step b{display:block;font-size:14px;font-weight:700}
+.step p{font-size:12.5px;color:var(--t2)}
+.nrow{display:flex;gap:12px;padding:12px;border-radius:14px;background:var(--card2);margin-bottom:8px;cursor:pointer;min-width:0}
+.nrow.unread{background:var(--yelt)}
+.nrow .ic{width:34px;height:34px;border-radius:11px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;background:#fff}
+.nrow b{font-size:13px;font-weight:700;display:block}
+.nrow p{font-size:12px;color:var(--t2)}
+.nrow .tm{font-size:10px;color:var(--t3);font-weight:600}
+.callrow{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:16px;background:var(--card2);margin-bottom:9px;font-weight:600;font-size:14px;text-decoration:none;color:var(--text)}
+.callrow:hover{background:var(--yelt)}
+.callrow .ic{width:38px;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 38px;box-shadow:var(--sh)}
+#island{position:fixed;top:calc(66px + var(--sat));left:50%;z-index:90;background:var(--text);color:#fff;border-radius:24px;padding:9px 18px 9px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh2);animation:isl .55s cubic-bezier(.2,.8,.2,1) both;max-width:min(420px,calc(100vw - 24px));cursor:pointer}
+#island .ic{width:26px;height:26px;border-radius:50%;background:var(--yel);color:var(--text);display:flex;align-items:center;justify-content:center;flex:0 0 26px}
+#island b{font-size:12.5px;font-weight:700;display:block;line-height:1.25}
+#island span{font-size:11px;color:rgba(255,255,255,.62);display:block;line-height:1.3}
+#toasts{position:fixed;z-index:80;right:16px;bottom:calc(16px + var(--sab));display:flex;flex-direction:column;gap:9px;max-width:min(370px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);animation:pop .3s both;font-size:13px;font-weight:500}
+.toast .ic{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+.toast.ok .ic{background:var(--greent);color:var(--green)}
+.toast.warn .ic{background:var(--ambert);color:var(--amber)}
+.toast.err .ic{background:var(--redt);color:var(--red)}
+.toast.info .ic{background:var(--bluet);color:var(--blue)}
+.toast .un{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,20,19,.95);display:flex;flex-direction:column;animation:up .25s both}
+.lb .t2{display:flex;align-items:center;gap:10px;padding:calc(12px + var(--sat)) 16px 12px;color:#fff}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;touch-action:pan-y}
+.lb .stage svg,.lb .stage img{width:min(96vw,900px);max-height:70vh;object-fit:cover;border-radius:20px;animation:pop .3s both}
+.lb .navb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center}
+.lb .dots{display:flex;gap:7px;justify-content:center;padding:16px 0 calc(18px + var(--sab))}
+.lb .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer}
+.lb .dots i.on{background:var(--yel);width:20px;border-radius:5px}
+.mapbox iframe{width:100%;height:310px;border:none;border-radius:16px;background:var(--card2);display:block}
+.mapload{height:310px;border-radius:16px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:13px;gap:8px;text-align:center;padding:0 16px}
+.auth{height:100%;display:grid;grid-template-columns:1.05fr 1fr;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#fff}
+.auth .brand{padding:48px;display:flex;flex-direction:column;justify-content:center;gap:22px;background:linear-gradient(160deg,#fffdf4,#fff6d8 60%,#ffefb8);border-right:1px solid var(--line)}
+.auth h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:15ch}
+.auth .pt{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--t2);margin-bottom:12px}
+.auth .pt b{color:var(--text)}
+.auth .pt .ic{width:36px;height:36px;border-radius:12px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:var(--sh)}
+.auth .fs{display:flex;align-items:center;justify-content:center;padding:36px 26px}
+.auth .fb{width:min(390px,100%)}
+.auth .tabs{display:flex;gap:4px;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:20px}
+.auth .tabs button{flex:1;height:38px;border-radius:11px;font-weight:700;font-size:14px;color:var(--t2)}
+.auth .tabs button.on{background:#fff;color:var(--text);box-shadow:var(--sh)}
+.auth .err{color:var(--red);font-size:13px;font-weight:600;margin-top:10px;min-height:18px}
+.auth .free{margin-top:18px;font-size:12px;color:var(--t3);text-align:center;line-height:1.7}
+.auth .free b{color:var(--green)}
+.mobnav{display:none}
+.sheetwrap{position:fixed;left:0;right:0;bottom:calc(76px + var(--sab));z-index:43;display:flex;justify-content:center;padding:0 8px;pointer-events:none}
+.sheetfix{width:min(560px,100%);pointer-events:auto;animation:pop .25s both}
+.sheetfix .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px}
+.sheetfix .btn{width:100%;height:44px;justify-content:flex-start;padding:0 12px}
+.sheetfix .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fatal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+#fatal .box{max-width:520px;background:#fff;border-radius:20px;padding:24px;box-shadow:var(--sh2)}
+#fatal code{display:block;margin-top:10px;padding:10px 12px;background:var(--redt);color:var(--red);border-radius:10px;font-size:12px;word-break:break-word}
+@media(max-width:1080px){.grid2{grid-template-columns:1fr}.kanban{grid-template-columns:1fr 1fr}.auth{grid-template-columns:1fr}.auth .brand{display:none}}
+@media(max-width:820px){
+.side{display:none}
+#view{padding:14px 14px calc(100px + var(--sab))}
+.top{padding-left:12px;padding-right:12px;gap:6px}
+.top .btn.icon{width:36px;height:36px;flex:0 0 36px}
+.demobar{padding:8px 12px}
+.hide-m{display:none}
+input,select,textarea{font-size:16px}
+.mobnav{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + var(--sab));z-index:30;background:#fff;border:1px solid var(--line);border-radius:22px;padding:6px;gap:2px;box-shadow:var(--sh2)}
+.mobnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;font-size:10px;font-weight:600;color:var(--t3)}
+.mobnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mobnav button.on{color:var(--text);background:var(--yelt)}
+.kanban{grid-template-columns:1fr}
+.ogrid.list .ocard{flex-direction:column}.ogrid.list .ph{flex:auto;aspect-ratio:16/10}
+.fgrid{grid-template-columns:1fr}
+.week{gap:5px}.day .dn{font-size:15px}
+.vhead h1{font-size:22px}
+#toasts{left:10px;right:10px;bottom:calc(84px + var(--sab));max-width:none}
+.hello{padding:18px}
+.sheetwrap{bottom:calc(84px + var(--sab))}
+.erow{grid-template-columns:46px minmax(0,1fr) 30px;gap:8px;padding:11px 6px}
+}
+@media(max-width:480px){
+.btn{height:38px;padding:0 14px;font-size:13px}
+.btn.sm{height:32px;padding:0 10px;font-size:12px}
+.btn.icon{width:34px;height:34px;flex:0 0 34px}
+.btn.icon.sm{width:30px;height:30px;flex:0 0 30px}
+.vhead{margin-bottom:12px}.vhead h1{font-size:20px}.vhead p{font-size:12px}
+.hello{padding:16px;border-radius:18px}.hello h2{font-size:19px}
+.kpis{gap:8px;margin-top:12px}.kpi{padding:10px 12px;border-radius:14px;flex:1 1 42%}.kpi b{font-size:17px}.kpi span{font-size:10.5px}
+.onb{padding:14px}.ostep{padding:10px;gap:10px}.ostep .n{width:26px;height:26px;flex:0 0 26px;font-size:12px}.ostep b{font-size:12.5px}.ostep p{font-size:11px}
+.panel{padding:14px}.panel h3{font-size:14px;margin-bottom:10px}
+.crow{padding:12px 14px;gap:9px}.crow .hd .tag{display:none}.crow .av{width:38px;height:38px;flex:0 0 38px;font-size:15px}.crow .nm{font-size:14px}
+.cbtn2{height:32px;font-size:12px;padding:0 11px}
+.auth .fs{padding:20px 14px}.auth .fb{width:100%}.auth .tabs button{height:36px;font-size:13px}.auth h1{font-size:24px}.auth .pt{font-size:12.5px}.auth .pt .ic{width:30px;height:30px;flex:0 0 30px}.auth .free{font-size:11px}
+.drawer{width:100vw}.drawer .dh{padding:calc(12px + var(--sat)) 14px 12px}.drawer .dh h3{font-size:16px}.drawer .db{padding:16px;padding-bottom:120px}
+.modal{padding:10px}.modal .mh{padding:14px 16px}.modal .mh h3{font-size:16px}.modal .mb{padding:16px}.modal .box{max-height:92vh;border-radius:18px}
+.fgrid{gap:10px}.setrow{padding:11px 12px}.step{padding:11px;gap:10px}.step b{font-size:13px}.step p{font-size:12px}
+.nrow{padding:10px}.callrow{padding:12px;font-size:13px}
+.mobnav{padding:4px;bottom:calc(6px + var(--sab))}.mobnav button{padding:6px 2px;font-size:9px}
+#view{padding:10px 10px calc(96px + var(--sab))}
+#toasts{bottom:calc(80px + var(--sab))}.sheetwrap{bottom:calc(80px + var(--sab))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<div id="toasts"></div>
+<div id="fatal"><div class="box"><b style="font-size:17px">Не удалось запустить</b><p class="muted" style="font-size:13px;margin-top:6px">Пришлите текст ошибки ниже.</p><code id="fmsg"></code></div></div>
+<script>
+'use strict';
+window.addEventListener('error',function(e){var f=document.getElementById('fatal'),m=document.getElementById('fmsg');if(f&&m){f.style.display='flex';m.textContent=(e.message||'error')+' :'+(e.lineno||'?')}});
+var $=function(s){return document.querySelector(s)};
+function uid(){return Math.random().toString(36).slice(2,10)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return new Intl.NumberFormat('ru-RU').format(Math.round(n||0))+' ₽'}
+function pad(n){return String(n).padStart(2,'0')}
+function dstr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return dstr(new Date())}
+function addD(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)}
+var MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],WD=['ВС','ПН','ВТ','СР','ЧТ','ПТ','СБ'];
+function fday(s){var d=new Date(s+'T12:00:00');return d.getDate()+' '+MS[d.getMonth()]}
+function dt(e){return new Date(e.date+'T'+(e.time||'09:00')+':00')}
+function inM(s,m,y){var d=new Date(s+'T12:00:00');return d.getMonth()===m&&d.getFullYear()===y}
+function ago(t){var m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);return h<24?h+' ч назад':Math.round(h/24)+' дн назад'}
+var MEM={};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]||null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=String(v)}}};
+var NF=window.Notification||null;
+var I={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',bld:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',usr:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.7c2.8.2 4.9 1.9 5.5 5.3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h5"/>',deal:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',bell:'<path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2.2 2.2 0 004 0"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chk:'<path d="M4 12.5l5 5L20 6.5"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"/>',chat:'<path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',grip:'<circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/>',share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 012-2h10"/>',snd:'<path d="M4 9v6h4l6 5V4L8 9H4z"/><path d="M17 8a5 5 0 010 8"/>',mute:'<path d="M4 9v6h4l6 5V4L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',apple:'<path d="M16 2c.3 2.4-1.8 4.6-4 4.4C11.6 4 13.8 1.9 16 2z"/><path d="M12 7c-3.4-2-8 0-8 5.5C4 17 7 22 9.5 22c1.3 0 1.7-.8 2.5-.8s1.2.8 2.5.8C17 22 20 17 20 12.5c0-3-2-4.7-4-5-1.5-.2-2.7.6-4 .5z"/>',spark:'<path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',link:'<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7L12.5 19"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',out:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>',warn:'<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',star:'<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.3-.8z"/>',pin:'<path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',down:'<path d="M12 4v12M6 12l6 6 6-6"/><path d="M4 21h16"/>',up:'<path d="M12 20V8M6 12l6-6 6 6"/><path d="M4 3h16"/>',file:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.6"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.6 3-.5 1 2.9 2.8 1.2-1 2.9 1 2.9-2.8 1.2-1 2.9-3-.5L12 21.2l-1.6-2.6-3 .5-1-2.9-2.8-1.2 1-2.9-1-2.9 2.8-1.2 1-2.9 3 .5z"/>',cloud:'<path d="M7 18a4.5 4.5 0 01-.4-9A6 6 0 0118 8.5 4 4 0 0117.5 18H7z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',rocket:'<path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L14 16h-4l-3.5-3.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M10 16l-2 5 4-2 4 2-2-5"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>'};
+function ic(n,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>'}
+function LOGO(s){s=s||34;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="14" fill="#ffdb4d"/><path d="M13 24l11-9 11 9" fill="none" stroke="#21201f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 22.5V34h15V22.5" fill="none" stroke="#21201f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="27.5" r="2.8" fill="none" stroke="#21201f" stroke-width="2.6"/><path d="M23.8 29.8l4.4 4.4M26.4 31.6l1.8-1.8" stroke="#21201f" stroke-width="2.6" stroke-linecap="round"/></svg>'}
+var HUES={brass:'#c9a227',rose:'#c26a86',sky:'#5b8fd9',green:'#4e9b7e',violet:'#7b6fd0',copper:'#c07a4e'};
+function art(o,v){v=v||0;var a=HUES[o.hue]||HUES.brass,id='g'+o.id+v,a2=o.art;
+if(a2==='Дом')a2='house';else if(a2==='Гостиная')a2='living';else if(a2==='Кухня')a2='kitchen';else if(a2==='Спальня')a2='bed';
+var win='<rect x="236" y="28" width="132" height="112" rx="7" fill="url(#'+id+'s)" stroke="#e7e2d8" stroke-width="3"/><rect x="246" y="94" width="14" height="46" fill="#dfe8f0"/><rect x="266" y="78" width="18" height="62" fill="#e8eef4"/><rect x="330" y="88" width="16" height="52" fill="#dfe8f0"/><circle cx="344" cy="50" r="9" fill="#fff3d0"/>';
+var floor='<rect x="0" y="202" width="400" height="48" fill="#e6d7bd"/><rect x="0" y="202" width="400" height="5" fill="#d9c8a9"/>';
+var inner;
+if(a2==='house'&&v===0){inner='<rect x="0" y="150" width="400" height="100" fill="#e9efe4"/><path d="M70 150L200 66l130 84" fill="none" stroke="#b98a5a" stroke-width="8" stroke-linecap="round"/><rect x="92" y="150" width="216" height="76" fill="#fdfbf6" stroke="#e5ddcd" stroke-width="2"/><rect x="112" y="166" width="34" height="30" rx="3" fill="#dce9f5"/><rect x="172" y="166" width="34" height="30" rx="3" fill="#dce9f5"/><rect x="240" y="164" width="42" height="62" rx="4" fill="'+a+'" opacity=".75"/><circle cx="60" cy="196" r="20" fill="#c4d6b2"/><circle cx="346" cy="200" r="24" fill="#cfdcc0"/><rect x="0" y="226" width="400" height="24" fill="#dfe6d6"/>';}
+else if(v===1){inner=win+'<rect x="26" y="146" width="160" height="56" rx="8" fill="#fdfbf6" stroke="#e5ddcd" stroke-width="2"/><rect x="26" y="138" width="160" height="10" rx="5" fill="'+a+'" opacity=".8"/><rect x="40" y="160" width="26" height="30" rx="3" fill="#f0f2f5"/><rect x="80" y="160" width="26" height="30" rx="3" fill="#f0f2f5"/><rect x="120" y="160" width="26" height="30" rx="3" fill="#f0f2f5"/><rect x="216" y="112" width="66" height="90" rx="8" fill="#f4f6f8" stroke="#e5ddcd" stroke-width="2"/><circle cx="249" cy="96" r="11" fill="'+a+'" opacity=".6"/><path d="M249 85V64" stroke="'+a+'" stroke-width="3" stroke-linecap="round"/>'+floor;}
+else if(v===2){inner='<rect x="30" y="30" width="120" height="104" rx="7" fill="url(#'+id+'s)" stroke="#e7e2d8" stroke-width="3"/><rect x="196" y="146" width="170" height="52" rx="12" fill="#fdfbf6" stroke="#e5ddcd" stroke-width="2"/><rect x="204" y="128" width="56" height="24" rx="9" fill="'+a+'" opacity=".7"/><rect x="266" y="128" width="56" height="24" rx="9" fill="#f0f2f5"/><rect x="196" y="168" width="170" height="10" fill="'+a+'" opacity=".25"/><rect x="60" y="150" width="44" height="52" rx="6" fill="#f4f6f8" stroke="#e5ddcd" stroke-width="2"/><circle cx="82" cy="132" r="10" fill="'+a+'" opacity=".55"/>'+floor;}
+else{inner=win+'<rect x="34" y="148" width="164" height="50" rx="13" fill="#fdfbf6" stroke="#e5ddcd" stroke-width="2"/><rect x="42" y="130" width="44" height="24" rx="9" fill="'+a+'" opacity=".65"/><rect x="92" y="130" width="44" height="24" rx="9" fill="#f0f2f5"/><rect x="34" y="166" width="164" height="9" fill="'+a+'" opacity=".22"/><ellipse cx="272" cy="184" rx="48" ry="14" fill="#f4f6f8" stroke="#e5ddcd" stroke-width="2"/><path d="M272 170v-28M256 142h32" stroke="'+a+'" stroke-width="3" stroke-linecap="round"/><circle cx="352" cy="126" r="13" fill="#c4d6b2"/><path d="M352 139v46" stroke="#a3bb8e" stroke-width="3"/>'+floor;}
+return '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="'+id+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf7f1"/><stop offset="1" stop-color="#f1ece2"/></linearGradient><linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f2"/><stop offset="1" stop-color="#eaf2fa"/></linearGradient></defs><rect width="400" height="250" fill="url(#'+id+'w)"/>'+inner+'</svg>'}
+function picCount(o){return (o.photos&&o.photos.length)?o.photos.length:3}
+function pic(o,i){if(o.photos&&o.photos[i])return '<img src="'+o.photos[i]+'" alt="Фото объекта">';return art(o,i)}
+function emptyData(){return{objects:[],clients:[],events:[],deals:[],notifs:[{id:uid(),kind:'system',title:'Аккаунт создан',body:'База пустая — заполните её своими объектами и клиентами. Примеры можно посмотреть в демо-режиме.',ts:Date.now(),read:false}],views:[],notes:[],tester:{},settings:{lead:30,lastSync:0}}}
+function demoData(){var t=today(),now=new Date(),soon=new Date(now.getTime()+30*60000),stt=pad(soon.getHours())+':'+pad(soon.getMinutes());var d=emptyData();
+d.objects=[
+{id:'o1',address:'Екатеринбург, ул. Малышева 128',type:'Квартира',op:'Продажа',price:12400000,area:64.5,rooms:2,floor:7,floors:16,status:'В продаже',hue:'brass',art:'living',ad:3200,photos:[],createdAt:Date.now()-864e5*12,order:0,desc:'Двушка с видом на пруд, кухня-гостиная 22 м², ремонт, мебель остаётся.'},
+{id:'o2',address:'Екатеринбург, ул. Щорса 54',type:'Квартира',op:'Продажа',price:8900000,area:47.2,rooms:1,floor:4,floors:9,status:'Аванс',hue:'rose',art:'kitchen',ad:1800,photos:[],createdAt:Date.now()-864e5*26,order:1,desc:'Однушка с большой кухней 12 м² и лоджией, документы готовы.'},
+{id:'o3',address:'Екатеринбург, ул. Вайнера 9',type:'Апартаменты',op:'Аренда',price:55000,area:38,rooms:1,floor:12,floors:24,status:'В продаже',hue:'sky',art:'living',ad:900,photos:[],createdAt:Date.now()-864e5*6,order:2,desc:'Центр, пешеходная улица, панорамные окна, можно с котом.'},
+{id:'o4',address:'Екатеринбург, ул. Луначарского 205',type:'Квартира',op:'Продажа',price:15700000,area:91.2,rooms:3,floor:4,floors:12,status:'В продаже',hue:'green',art:'living',ad:5400,photos:[],createdAt:Date.now()-864e5*4,order:3,desc:'Трёшка: кухня-гостиная 30 м², две спальни, гардеробная.'},
+{id:'o5',address:'Екатеринбург, пер. Красный 12',type:'Дом',op:'Продажа',price:21300000,area:148,rooms:4,floor:2,floors:2,status:'В продаже',hue:'copper',art:'house',ad:7600,photos:[],createdAt:Date.now()-864e5*40,order:4,desc:'Кирпичный дом 148 м², участок 6 соток, газ, баня, гараж.'},
+{id:'o6',address:'Екатеринбург, ул. Белинского 163',type:'Квартира',op:'Аренда',price:42000,area:33,rooms:1,floor:5,floors:9,status:'Продан',hue:'violet',art:'bed',ad:600,photos:[],createdAt:Date.now()-864e5*60,order:5,desc:'Студия у парка, сдана на 11 месяцев, комиссия получена.'}];
+d.clients=[
+{id:'c1',name:'Савельев Игорь Петрович',role:'Покупатель',phone:'+79122468015',tg:'isavelyev',email:'i.savelyev@mail.ru',wish:{budget:13000000,rooms:2,op:'Продажа',seg:'Любой'},note:'Ипотека одобрена до 14 млн, взнос 30%.',linked:['o1','o4'],createdAt:Date.now()-864e5*15},
+{id:'c2',name:'Мельник Ольга Ивановна',role:'Продавец',phone:'+79022617743',tg:'omelnik',email:'',wish:{budget:0,rooms:0,op:'Продажа',seg:'Любой'},note:'Продаёт однушку на Щорса, аванс внесён.',linked:['o2'],createdAt:Date.now()-864e5*26},
+{id:'c3',name:'Ахметов Тимур Русланович',role:'Арендатор',phone:'+79630412286',tg:'t_akhmetov',email:'timur.a@yandex.ru',wish:{budget:60000,rooms:1,op:'Аренда',seg:'Любой'},note:'Ищет апартаменты в центре, можно с котом.',linked:['o3'],createdAt:Date.now()-864e5*6},
+{id:'c4',name:'Крылова Наталья Сергеевна',role:'Покупатель',phone:'+79126650931',tg:'',email:'n.krylova@gmail.com',wish:{budget:9000000,rooms:1,op:'Продажа',seg:'Вторичка'},note:'Внесла аванс за Щорса 54, ждём ипотеку.',linked:['o2'],createdAt:Date.now()-864e5*9},
+{id:'c5',name:'Гордеев Павел Андреевич',role:'Арендодатель',phone:'+79089034412',tg:'pgordeev',email:'',wish:{budget:0,rooms:0,op:'Аренда',seg:'Любой'},note:'Сдаёт студию на Белинского, продлевает договор.',linked:['o6'],createdAt:Date.now()-864e5*60}];
+d.events=[
+{id:'e1',type:'Показ',title:'Показ: Малышева 128 с Игорем',date:t,time:stt,clientId:'c1',objId:'o1',remind:30,done:false,notified:false,note:'Взять бахилы и планировку.'},
+{id:'e2',type:'Встреча',title:'Подписание аванса: Щорса 54',date:t,time:'18:00',clientId:'c2',objId:'o2',remind:60,done:false,notified:false,note:'Офис, переговорная 2.'},
+{id:'e3',type:'Звонок',title:'Утренний обзвон по базе',date:t,time:'09:00',clientId:'',objId:'',remind:0,done:true,notified:true,note:''},
+{id:'e4',type:'Звонок',title:'Созвон с Натальей по подборке',date:addD(t,1),time:'11:00',clientId:'c4',objId:'',remind:15,done:false,notified:false,note:''},
+{id:'e5',type:'Показ',title:'Показ: Луначарского 205',date:addD(t,2),time:'14:00',clientId:'c1',objId:'o4',remind:60,done:false,notified:false,note:'Смотрят вдвоём.'},
+{id:'e6',type:'Задача',title:'Обновить фото на Щорса 54',date:addD(t,-1),time:'16:00',clientId:'',objId:'o2',remind:0,done:true,notified:true,note:''},
+{id:'e7',type:'Задача',title:'Продлить продвижение дома на Авито',date:addD(t,3),time:'09:30',clientId:'',objId:'o5',remind:1440,done:false,notified:false,note:'Пакет на 7 дней.'}];
+d.deals=[
+{id:'d1',title:'Щорса 54 · продажа',stage:'Активная',commission:250000,expenses:1800,date:addD(t,-3),checklist:[{t:'Аванс внесён',done:true},{t:'Ипотека одобрена',done:false},{t:'Сделка и регистрация',done:false},{t:'Комиссия получена',done:false}]},
+{id:'d2',title:'Малышева 128 · продажа',stage:'Подготовка',commission:300000,expenses:3200,date:addD(t,-1),checklist:[{t:'Договор с собственником',done:true},{t:'Показы',done:false},{t:'Аванс',done:false}]},
+{id:'d3',title:'Белинского 163 · аренда',stage:'Завершена',commission:42000,expenses:600,date:addD(t,-12),checklist:[{t:'Договор подписан',done:true},{t:'Комиссия получена',done:true}]},
+{id:'d4',title:'Челюскинцев 74 · продажа',stage:'Завершена',commission:285000,expenses:4100,date:addD(t,-38),checklist:[{t:'Комиссия получена',done:true}]},
+{id:'d5',title:'Свердлова 11 · комната',stage:'Завершена',commission:190000,expenses:1200,date:addD(t,-72),checklist:[{t:'Комиссия получена',done:true}]},
+{id:'d6',title:'Радищева 3 · апартаменты',stage:'Завершена',commission:240000,expenses:2600,date:addD(t,-104),checklist:[{t:'Комиссия получена',done:true}]},
+{id:'d7',title:'Куйбышева 44 · продажа',stage:'Отменена',commission:0,expenses:2400,date:addD(t,-21),checklist:[{t:'Собственник снял с продажи',done:true}]}];
+d.notifs=[{id:uid(),kind:'system',title:'Это демо-режим',body:'Все объекты, клиенты и сделки вымышленные. Создайте свой аккаунт — он будет пустым.',ts:Date.now()-36e5,read:true},
+{id:uid(),kind:'share',title:'Подборку для Игоря открыли 2 раза',body:'Объект «Малышева 128» смотрели 4 минуты.',ts:Date.now()-72e5,read:false},
+{id:uid(),kind:'deal',title:'Аванс по Щорса 54 внесён',body:'Сделка перешла в «Активные».',ts:Date.now()-864e5,read:false}];
+d.views=[{id:'v1',name:'Дорогие в продаже',q:'',filters:{status:'В продаже',op:'Продажа',type:'all'},sort:'price-desc'}];
+d.notes=[{id:uid(),text:'Заказать бахилы и бланки соглашения об авансе',ts:Date.now()-72e5},{id:uid(),text:'Позвонить в банк по ипотеке Натальи',ts:Date.now()-36e5}];
+return d}
+function boot(){return{users:[],session:null,data:{}}}
+var DB;try{DB=JSON.parse(store.get('kl10'))||boot()}catch(e){DB=boot()}
+if(!DB||!DB.users||!DB.data)DB=boot();
+function D(){return DB.data[DB.session]}
+function U(){return DB.users.find(function(u){return u.id===DB.session})}
+function normalize(x){var e=emptyData();var o=Object.assign(e,x||{});o.settings=Object.assign(e.settings,x&&x.settings||{});o.tester=Object.assign({},x&&x.tester||{});['objects','clients','events','deals','notifs','views','notes'].forEach(function(k){if(!Array.isArray(o[k]))o[k]=[]});return o}
+function save(){try{store.set('kl10',JSON.stringify(DB))}catch(e){}}
+var S={view:'home',q:'',filters:{status:'all',op:'all',type:'all'},sort:'manual',mode:'grid',sel:new Set(),day:today(),week:0,drawer:null,modal:null,menu:false,sheet:false,sound:true,share:null,atab:'register',aerr:'',lb:null,mapId:null,prev:null,callId:null,confirm:null};
+var STATUS=['В продаже','Аванс','Продан','Снят'];
+function stC(s){return{'В продаже':'var(--green)','Аванс':'var(--amber)','Продан':'var(--blue)','Снят':'var(--t2)'}[s]||'var(--t2)'}
+function stB(s){return{'В продаже':'var(--greent)','Аванс':'var(--ambert)','Продан':'var(--bluet)','Снят':'var(--card3)'}[s]||'var(--card3)'}
+function stL(o){return o.op==='Аренда'?{'В продаже':'Сдаётся','Аванс':'Бронь','Продан':'Сдан','Снят':'Снят'}[o.status]:o.status}
+function tag(o){return '<span class="tag" style="background:'+stB(o.status)+';color:'+stC(o.status)+'">'+esc(stL(o))+'</span>'}
+function rC(r){return{'Покупатель':'var(--blue)','Продавец':'var(--amber)','Арендатор':'var(--vio)','Арендодатель':'var(--green)'}[r]||'var(--t2)'}
+function rB(r){return{'Покупатель':'var(--bluet)','Продавец':'var(--ambert)','Арендатор':'var(--viot)','Арендодатель':'var(--greent)'}[r]||'var(--card3)'}
+function eC(t){return{'Показ':'var(--amber)','Встреча':'var(--vio)','Звонок':'var(--blue)','Задача':'var(--green)'}[t]||'var(--t2)'}
+function eB(t){return{'Показ':'var(--ambert)','Встреча':'var(--viot)','Звонок':'var(--bluet)','Задача':'var(--greent)'}[t]||'var(--card3)'}
+function socHref(c){var s=(c.tg||'').trim();if(!s)return'';if(/^https?:\/\//i.test(s))return s;return 'https://t.me/'+s.replace(/^@/,'')}
+function opFor(r){return r==='Продавец'?'Продажа':(r==='Арендатор'||r==='Арендодатель')?'Аренда':'Покупка'}
+function remL(m){return{0:'без напоминания',15:'за 15 мин',30:'за 30 мин',60:'за 1 час',1440:'за 1 день'}[m]||('за '+m+' мин')}
+var AC=null;
+function chime(){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t0=AC.currentTime;[[784,0],[1046.5,.13]].forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=p[0];g.gain.setValueAtTime(0,t0+p[1]);g.gain.linearRampToValueAtTime(.1,t0+p[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+p[1]+.5);o.connect(g);g.connect(AC.destination);o.start(t0+p[1]);o.stop(t0+p[1]+.55)})}catch(e){}}
+document.addEventListener('pointerdown',function(){if(AC&&AC.state==='suspended')AC.resume()});
+function island(t,b){var o=$('#island');if(o)o.remove();var el=document.createElement('div');el.id='island';el.innerHTML='<span class="ic">'+ic('bell',13)+'</span><span class="grow"><b>'+esc(t)+'</b><span>'+esc(b)+'</span></span>';el.onclick=function(){el.remove();S.modal='notif';layer()};document.body.appendChild(el);setTimeout(function(){el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translate(-50%,-70px)';setTimeout(function(){el.remove()},420)},5200)}
+var TN=0,UNDO={};
+function toast(msg,kind,undo){kind=kind||'ok';var old=document.querySelector('.toast[data-msg="'+esc(msg)+'"]');if(old){delete UNDO[old.id];old.remove()}
+var id='t'+(++TN);var el=document.createElement('div');el.className='toast '+kind;el.id=id;el.setAttribute('data-msg',msg);
+var i={ok:'chk',warn:'warn',err:'trash',info:'bell'}[kind]||'chk';
+el.innerHTML='<span class="ic">'+ic(i,14)+'</span><span class="grow">'+msg+'</span>'+(undo?'<button class="un" data-a="undo" data-id="'+id+'">Отменить</button>':'')+'<button data-a="tx" data-id="'+id+'" class="dim">'+ic('x',12)+'</button>';
+if(undo)UNDO[id]=undo;$('#toasts').appendChild(el);
+setTimeout(function(){el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translateY(8px)';setTimeout(function(){el.remove()},420);delete UNDO[id]},undo?8000:4200)}
+function notify(kind,t,b){var d=D();if(!d)return;d.notifs.unshift({id:uid(),kind:kind,title:t,body:b,ts:Date.now(),read:false});save();bell();if(S.view==='home')view();if(NF&&NF.permission==='granted'){try{new NF(t,{body:b,tag:'kluchnica'})}catch(e){}}chime();island(t,b)}
+function tick(){var d=D();if(!d||!DB.session)return;var now=Date.now(),f=false;d.events.forEach(function(e){if(e.done||e.notified||!e.remind)return;var due=dt(e).getTime()-e.remind*60000;if(now>=due){e.notified=true;f=true;notify('reminder','Напоминание: '+e.type.toLowerCase()+' в '+e.time,e.title)}});if(f)save()}
+setInterval(tick,5000);
+var NAV=[['home','home','Сегодня'],['objects','bld','Объекты'],['clients','usr','Клиенты'],['calendar','cal','Календарь'],['deals','deal','Сделки'],['analytics','chart','Аналитика'],['settings','gear','Настройки']];
+function shell(){var d=D(),u=U(),un=d.notifs.filter(function(n){return!n.read}).length;
+var nav=NAV.map(function(n){var c=n[0]==='objects'?d.objects.length:n[0]==='clients'?d.clients.length:n[0]==='deals'?d.deals.filter(function(x){return x.stage==='Активная'}).length:'';return '<button data-a="nav" data-v="'+n[0]+'" class="'+(S.view===n[0]?'on':'')+'">'+ic(n[1],19)+'<span>'+n[2]+'</span>'+(c!==''?'<span class="cnt">'+c+'</span>':'')+'</button>'}).join('');
+var mob=[['home','home','Сегодня'],['objects','bld','Объекты'],['clients','usr','Клиенты'],['calendar','cal','Календарь'],['more','grid','Ещё']].map(function(n){return '<button data-a="'+(n[0]==='more'?'sheet':'nav')+'" '+(n[0]!=='more'?'data-v="'+n[0]+'"':'')+' class="'+(S.view===n[0]?'on':'')+'">'+ic(n[1],19)+'<span>'+n[2]+'</span></button>'}).join('');
+var demo=u.demo?'<div class="demobar">'+ic('info',15)+'<span class="grow">Демо-режим: все данные вымышленные</span><button class="btn sm" data-a="reg">Создать свой аккаунт</button></div>':'';
+return '<div class="shell"><aside class="side"><div class="logo">'+LOGO(34)+'Ключница</div><nav class="nav">'+nav+'</nav><div class="foot"><b>Бесплатно</b> · без App Store<br>iPhone: Safari → «На экран Домой»<br>Android: Chrome → «Установить»</div></aside><div class="main"><header class="top"><div class="search">'+ic('srch',15)+'<input id="q" data-i="q" placeholder="Поиск: адрес, клиент, сделка…" value="'+esc(S.q)+'"></div><div class="acts"><button class="btn sm ghost hide-m" data-a="install">'+ic('apple',14)+'На iPhone</button><button class="btn icon ghost" data-a="sound" title="Звук напоминаний" style="color:'+(S.sound?'var(--text)':'var(--t3)')+'">'+ic(S.sound?'snd':'mute',17)+'</button><button class="btn icon ghost bell" data-a="bell" title="Уведомления">'+ic('bell',17)+(un?'<span class="bdg">'+un+'</span>':'')+'</button><button data-a="menu" title="Аккаунт"><span class="avat">'+esc((u.name||'?')[0])+'</span></button></div></header>'+demo+'<div id="view"></div></div><nav class="mobnav">'+mob+'</nav></div>'}
+function bell(){var d=D();if(!d)return;var b=$('.bell');if(!b)return;var o=b.querySelector('.bdg');if(o)o.remove();var n=d.notifs.filter(function(x){return!x.read}).length;if(n)b.insertAdjacentHTML('beforeend','<span class="bdg">'+n+'</span>')}
+function render(reset){var old=$('#view');var st=old?old.scrollTop:0;$('#app').innerHTML=DB.session?shell():auth();if(DB.session)view(reset?0:st);layer()}
+function view(st){var v=$('#view');if(!v)return;var keep=(st==null)?v.scrollTop:st;var m={home:vHome,objects:vObj,clients:vCli,calendar:vCal,deals:vDeal,analytics:vAna,settings:vSet};v.innerHTML=(m[S.view]||vHome)();v.scrollTop=keep}
+function emptyBox(icon,title,text,btns){return '<div class="empty up"><div class="ic">'+ic(icon,20)+'</div><b>'+title+'</b><p>'+text+'</p>'+(btns?'<div class="row">'+btns+'</div>':'')+'</div>'}
+function evRow(e,sd){var cl=D().clients.find(function(x){return x.id===e.clientId});
+return '<div class="erow '+(e.done?'done':'')+'" data-a="oevt" data-id="'+e.id+'">'+
+'<span class="tm">'+(sd?'<small>'+fday(e.date)+'</small>':'')+esc(e.time||'')+'</span>'+
+'<span class="bd"><span class="tt">'+esc(e.title)+'</span>'+
+'<span class="meta"><span class="evtype" style="background:'+eB(e.type)+';color:'+eC(e.type)+'">'+esc(e.type)+'</span>'+
+(cl?'<span class="m">'+esc(cl.name)+'</span>':'')+
+'<span class="m">'+remL(e.remind||0)+'</span></span></span>'+
+'<button class="btn icon sm ghost" data-a="edone" data-id="'+e.id+'" title="'+(e.done?'Вернуть':'Выполнено')+'" style="color:'+(e.done?'var(--green)':'var(--t3)')+'">'+ic('chk',14)+'</button></div>'}
+function onbSteps(){var d=D();return[
+{done:d.objects.length>0,t:'Добавьте первый объект',p:'Адрес, цена, площадь, фото и карта',a:'nobj',b:'Объект'},
+{done:d.clients.length>0,t:'Добавьте клиента',p:'ФИО, телефон, почта и пожелания',a:'ncli',b:'Клиент'},
+{done:d.events.length>0,t:'Запланируйте показ',p:'Дата, время и напоминание',a:'nevt',b:'Запись'},
+{done:d.deals.length>0,t:'Заведите сделку',p:'Этап, комиссия и чек-лист',a:'ndeal',b:'Сделка'}]}
+function vHome(){var d=D(),u=U(),t=today();var td=d.events.filter(function(e){return e.date===t}).sort(function(a,b){return(a.time||'').localeCompare(b.time||'')});var act=d.objects.filter(function(o){return o.status==='В продаже'||o.status==='Аванс'}).length;var da=d.deals.filter(function(x){return x.stage==='Активная'}).length;var m=new Date().getMonth();var inc=d.deals.filter(function(x){return x.stage==='Завершена'&&inM(x.date,m,new Date().getFullYear())}).reduce(function(s,x){return s+x.commission},0);var h=new Date().getHours();var g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';var soon=d.events.filter(function(e){return e.date>t&&!e.done}).sort(function(a,b){return(a.date+a.time).localeCompare(b.date+b.time)}).slice(0,3);
+var steps=onbSteps(),doneN=steps.filter(function(s){return s.done}).length;var onb='';
+if(doneN<4){onb='<div class="card onb up"><div class="row spread" style="flex-wrap:wrap;gap:10px"><div style="min-width:0"><h3 style="margin:0">Начните работу · '+doneN+' из 4</h3><p class="muted" style="font-size:12.5px;margin-top:3px">'+(u.demo?'Это демо с примерами. В своём аккаунте база будет пустой.':'База пустая — заполните её сами или перенесите из Excel.')+'</p></div>'+(u.demo?'':'<button class="btn sm" data-a="ipaste">'+ic('up',13)+'Импорт из таблицы</button>')+'</div><div class="bar"><i style="width:'+(doneN/4*100)+'%"></i></div>'+steps.map(function(s,i){return '<div class="ostep '+(s.done?'done':'')+'"><span class="n">'+(s.done?ic('chk',13):(i+1))+'</span><span class="grow"><b>'+s.t+'</b><p>'+s.p+'</p></span>'+(s.done?'':'<button class="btn sm '+(i===doneN?'pri':'')+'" data-a="'+s.a+'">'+s.b+'</button>')+'</div>'}).join('')+'</div>'}
+return '<div class="hello up"><div class="row spread" style="align-items:flex-start;flex-wrap:wrap;gap:12px"><div style="min-width:0"><div class="muted" style="font-size:12px;font-weight:600;margin-bottom:6px">'+g+', '+esc(u.name.split(' ')[0])+' · '+fday(t)+'</div><h2>База под рукой, показы под контролем</h2></div><button class="btn pri" data-a="nobj">'+ic('plus',15)+'Добавить объект</button></div><div class="kpis"><div class="kpi hot"><b>'+act+'</b><span>объектов в работе</span></div><div class="kpi"><b>'+d.clients.length+'</b><span>клиентов</span></div><div class="kpi"><b>'+td.filter(function(e){return!e.done}).length+'</b><span>дел сегодня</span></div><div class="kpi"><b>'+da+'</b><span>активных сделок</span></div><div class="kpi"><b>'+money(inc)+'</b><span>комиссий за месяц</span></div></div></div>'+onb+
+'<div class="grid2"><div class="card panel up" style="animation-delay:.05s"><h3>Сегодня <span class="sub">'+fday(t)+'</span><span class="grow"></span><button class="btn sm" data-a="nevt">'+ic('plus',13)+'Запись</button></h3>'+(td.length?td.map(function(e){return evRow(e)}).join(''):emptyBox('cal','На сегодня пусто','Добавьте показ, встречу или звонок — напоминание придёт само.','<button class="btn sm pri" data-a="nevt">'+ic('plus',13)+'Запланировать</button>'))+'<div class="sep"></div><h3>Ближайшие дни</h3>'+(soon.length?soon.map(function(e){return evRow(e,true)}).join(''):'<div class="muted" style="font-size:13px">Нет будущих записей.</div>')+'</div>'+
+'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="card panel up" style="animation-delay:.1s"><h3>Блокнот</h3><form data-f="note" class="row" style="margin-bottom:11px"><input name="text" placeholder="Быстрая заметка…" required><button class="btn pri sm" type="submit">'+ic('plus',13)+'</button></form>'+(d.notes.length?d.notes.map(function(n){return '<div class="noteitem"><span class="grow">'+esc(n.text)+'</span><button data-a="dnote" data-id="'+n.id+'">'+ic('x',12)+'</button></div>'}).join(''):'<div class="muted" style="font-size:13px">Заметки появятся здесь.</div>')+'</div>'+
+'<div class="card panel up" style="animation-delay:.15s"><h3>Напоминания</h3><div class="setrow"><div class="grow"><b>Push на iPhone</b><p>После установки на экран «Домой», iOS 16.4+</p></div><button class="btn sm" data-a="push">'+(NF&&NF.permission==='granted'?'Включено':'Включить')+'</button></div><div class="setrow"><div class="grow"><b>Звук напоминаний</b><p>Мягкий сигнал при новом напоминании</p></div><button class="switch '+(S.sound?'on':'')+'" data-a="sound" role="switch" aria-checked="'+S.sound+'"></button></div><button class="btn sm" data-a="ptest">'+ic('bell',13)+'Тестовое уведомление</button></div></div></div>'}
+function fObj(){var a=D().objects.slice(),q=S.q.trim().toLowerCase();if(q)a=a.filter(function(o){return(o.address+' '+o.type+' '+o.desc).toLowerCase().indexOf(q)>-1});if(S.filters.status!=='all')a=a.filter(function(o){return o.status===S.filters.status});if(S.filters.op!=='all')a=a.filter(function(o){return o.op===S.filters.op});if(S.filters.type!=='all')a=a.filter(function(o){return o.type===S.filters.type});var c={'price-desc':function(x,y){return y.price-x.price},'price-asc':function(x,y){return x.price-y.price},'area':function(x,y){return y.area-x.area},'new':function(x,y){return y.createdAt-x.createdAt},'manual':function(x,y){return x.order-y.order}}[S.sort];return a.sort(c)}
+function vObj(){var d=D(),a=fObj();
+if(!d.objects.length)return '<div class="vhead up"><div><h1>Объекты</h1><p>Здесь будет ваша база недвижимости: фото, адрес, карта, статус и рекламные расходы.</p></div></div>'+emptyBox('bld','База объектов пустая','Добавьте первый объект вручную, вставьте текст объявления с Авито или перенесите таблицу из Excel.','<button class="btn pri" data-a="nobj">'+ic('plus',14)+'Добавить объект</button><button class="btn" data-a="iavito">'+ic('link',14)+'Из объявления</button><button class="btn" data-a="ipaste">'+ic('up',14)+'Из таблицы</button>');
+var chips=['all'].concat(STATUS).map(function(s){return '<button class="chip '+(S.filters.status===s?'on':'')+'" data-a="fst" data-v="'+s+'">'+(s==='all'?'Все статусы':s)+'</button>'}).join('');
+var views=d.views.map(function(v){return '<button class="chip" data-a="aview" data-id="'+v.id+'">'+ic('star',11)+esc(v.name)+'</button><button class="chip" data-a="dview" data-id="'+v.id+'" style="padding:0 9px">'+ic('x',10)+'</button>'}).join('');
+var cards=a.map(function(o,i){return '<div class="ocard up" style="animation-delay:'+Math.min(i*35,260)+'ms" data-a="oobj" data-id="'+o.id+'" draggable="'+(S.sort==='manual')+'" data-drag="obj:'+o.id+'" data-drop="order:'+o.id+'"><button class="sel '+(S.sel.has(o.id)?'on':'')+'" data-a="sel" data-id="'+o.id+'">'+ic('chk',13)+'</button>'+(S.sort==='manual'?'<span class="grip">'+ic('grip',13)+'</span>':'')+'<div class="ph">'+pic(o,0)+'<span class="st">'+tag(o)+'</span><button class="mapbtn" data-a="map" data-id="'+o.id+'">'+ic('pin',11)+'Карта</button><span class="gal">'+ic('cam',10)+picCount(o)+'</span></div><div class="bd"><div class="pr">'+money(o.price)+(o.op==='Аренда'?'<span class="dim" style="font-size:12px;font-weight:600">/мес</span>':'')+'</div><div class="ad ell">'+esc(o.address)+'</div><div class="mt">'+o.area+' м² · '+o.rooms+' комн. · '+o.floor+'/'+o.floors+' эт.'+(o.ad?' · реклама '+money(o.ad):'')+'</div></div></div>'}).join('');
+return '<div class="vhead up"><div><h1>Объекты</h1><p>Фото, адрес и карта. Карточка за 10 секунд: вставьте текст объявления — остальное заполнится само.</p></div><div class="row"><button class="btn" data-a="sview">'+ic('star',14)+'Сохранить вид</button><button class="btn pri" data-a="nobj">'+ic('plus',15)+'Объект</button></div></div>'+
+'<div class="toolbar up" style="animation-delay:.04s">'+chips+'<select data-c="fop"><option value="all">Операция: любая</option><option '+(S.filters.op==='Продажа'?'selected':'')+'>Продажа</option><option '+(S.filters.op==='Аренда'?'selected':'')+'>Аренда</option></select><select data-c="ftype"><option value="all">Тип: любой</option>'+['Квартира','Апартаменты','Дом','Комната'].map(function(t){return '<option '+(S.filters.type===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select><div class="grow"></div><select data-c="sort"><option value="manual" '+(S.sort==='manual'?'selected':'')+'>Порядок: вручную</option><option value="price-desc" '+(S.sort==='price-desc'?'selected':'')+'>Дороже</option><option value="price-asc" '+(S.sort==='price-asc'?'selected':'')+'>Дешевле</option><option value="area" '+(S.sort==='area'?'selected':'')+'>Больше площадь</option><option value="new" '+(S.sort==='new'?'selected':'')+'>Новые</option></select><button class="btn icon" data-a="mode" title="Сетка / список">'+ic(S.mode==='grid'?'list':'grid',16)+'</button></div>'+
+(S.sort==='manual'?'<div class="hint">Перетаскивайте карточки мышью; на телефоне — кнопки «Выше / Ниже» внутри карточки.</div>':'')+
+(views?'<div class="toolbar">'+views+'</div>':'')+
+(a.length?'<div class="ogrid '+S.mode+'">'+cards+'</div>':emptyBox('srch','Ничего не найдено','Под текущие фильтры не подходит ни один объект.','<button class="btn sm" data-a="fclear">Сбросить фильтры</button>'))+
+(S.sel.size?'<div class="bulkbar"><b>'+S.sel.size+' выбрано</b><select data-c="bstat"><option value="">Сменить статус…</option>'+STATUS.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select><button class="btn sm" data-a="bdel">'+ic('trash',13)+'Удалить</button><button class="btn sm" data-a="selc">Снять</button></div>':'')}
+function vCli(){var d=D(),q=S.q.trim().toLowerCase(),a=d.clients.slice();if(q)a=a.filter(function(c){return(c.name+' '+c.phone+' '+c.role+' '+c.note).toLowerCase().indexOf(q)>-1});a.sort(function(x,y){return y.createdAt-x.createdAt});
+if(!d.clients.length)return '<div class="vhead up"><div><h1>Клиенты</h1><p>ФИО, телефон, почта, соцсети и пожелания — всё в одной карточке.</p></div></div>'+emptyBox('usr','Клиентов пока нет','Добавьте первого клиента: ФИО, телефон и пожелания. Потом свяжите его с объектами и соберите подборку.','<button class="btn pri" data-a="ncli">'+ic('plus',14)+'Добавить клиента</button>');
+var rows=a.map(function(c,i){var ct='';
+if(c.phone)ct+='<button class="cbtn2" data-a="call" data-id="'+c.id+'">'+ic('phone',14)+'Позвонить</button><a class="cbtn2" href="https://wa.me/'+esc(c.phone.replace(/\D/g,''))+'" target="_blank" rel="noopener" data-stop>'+ic('chat',14)+'WhatsApp</a>';
+var sh=socHref(c);if(sh)ct+='<a class="cbtn2" href="'+esc(sh)+'" target="_blank" rel="noopener" data-stop>'+ic('send',14)+'Соцсеть</a>';
+if(c.email)ct+='<a class="cbtn2" href="mailto:'+esc(c.email)+'" data-stop>'+ic('mail',14)+'Почта</a>';
+ct+='<button class="cbtn2" data-a="share" data-id="'+c.id+'" style="background:var(--yelt)">'+ic('share',14)+'Подборка</button>';
+var meta=(c.wish&&c.wish.budget?'Бюджет до '+money(c.wish.budget)+(c.wish.op==='Аренда'?'/мес':'')+' · ':'')+c.linked.length+' объект(ов) · '+c.role;
+return '<div class="crow card up" style="animation-delay:'+Math.min(i*40,260)+'ms" data-a="ocli" data-id="'+c.id+'"><div class="hd"><span class="av" style="background:'+rB(c.role)+';color:'+rC(c.role)+'">'+esc(c.name[0])+'</span><div class="ci"><div class="nm">'+esc(c.name)+'</div><div class="mt">'+esc(meta)+'</div></div><span class="tag" style="background:'+rB(c.role)+';color:'+rC(c.role)+'">'+esc(c.role)+'</span></div><div class="ccontacts">'+ct+'</div></div>'}).join('');
+return '<div class="vhead up"><div><h1>Клиенты</h1><p>ФИО видно полностью. Тап по «Позвонить» предложит способ связи.</p></div><button class="btn pri" data-a="ncli">'+ic('plus',15)+'Клиент</button></div><div class="clist">'+(rows||emptyBox('srch','Никого не нашли','Измените поисковый запрос.',''))+'</div>'}
+function vCal(){var d=D(),base=addD(today(),S.week*7),start=addD(base,-((new Date(base+'T12:00:00').getDay()+6)%7)),days=[];for(var i=0;i<7;i++)days.push(addD(start,i));
+var list=d.events.filter(function(e){return e.date===S.day}).sort(function(a,b){return(a.time||'').localeCompare(b.time||'')});var up=d.events.filter(function(e){return e.date>today()&&!e.done}).sort(function(a,b){return(a.date+a.time).localeCompare(b.date+b.time)}).slice(0,5);
+var week=days.map(function(dd){var c=d.events.filter(function(e){return e.date===dd}).length;var x=new Date(dd+'T12:00:00');return '<button class="day '+(dd===S.day?'on':'')+' '+(dd===today()?'today':'')+'" data-a="day" data-v="'+dd+'"><div class="dw">'+WD[x.getDay()]+'</div><div class="dn">'+x.getDate()+'</div><div class="dc">'+(c?c+' зап.':'—')+'</div></button>'}).join('');
+return '<div class="vhead up"><div><h1>Календарь</h1><p>Показы, встречи, звонки и задачи. Неделя листается свайпом влево-вправо. Напоминания — пушем, капсулой сверху и в родной календарь через .ics.</p></div><div class="row"><button class="btn icon" data-a="week" data-v="-1">'+ic('l',15)+'</button><button class="btn sm" data-a="today">Сегодня</button><button class="btn icon" data-a="week" data-v="1">'+ic('r',15)+'</button><button class="btn pri" data-a="nevt">'+ic('plus',15)+'Запись</button></div></div><div class="week up">'+week+'</div><div class="grid2"><div class="card panel up"><h3>'+fday(S.day)+' <span class="sub">'+WD[new Date(S.day+'T12:00:00').getDay()]+'</span></h3>'+(list.length?list.map(function(e){return evRow(e)}).join(''):emptyBox('cal','Свободный день','Запланируйте показ или встречу — приложение напомнит заранее.','<button class="btn sm pri" data-a="nevt">'+ic('plus',13)+'Новая запись</button>'))+'</div><div class="card panel up" style="animation-delay:.07s"><h3>Скоро</h3>'+(up.length?up.map(function(e){return evRow(e,true)}).join(''):'<div class="muted" style="font-size:13px">Нет будущих записей.</div>')+'</div></div>'}
+function vDeal(){var d=D(),q=S.q.trim().toLowerCase();var stages=[['Подготовка','var(--amber)'],['Активная','var(--blue)'],['Завершена','var(--green)'],['Отменена','var(--t3)']];
+if(!d.deals.length)return '<div class="vhead up"><div><h1>Сделки</h1><p>Этапы от аванса до комиссии, чек-лист документов и деньги по каждой сделке.</p></div></div>'+emptyBox('deal','Сделок пока нет','Заведите сделку, когда появился аванс или договор: этапы, комиссия, расходы и чек-лист будут под рукой.','<button class="btn pri" data-a="ndeal">'+ic('plus',14)+'Создать сделку</button>');
+var cols=stages.map(function(s){var items=d.deals.filter(function(x){return x.stage===s[0]});if(q)items=items.filter(function(x){return x.title.toLowerCase().indexOf(q)>-1});var sum=items.reduce(function(a,x){return a+(x.commission||0)},0);
+return '<div class="kcol" data-drop="stage:'+s[0]+'"><h4><span style="width:8px;height:8px;border-radius:50%;background:'+s[1]+'"></span>'+s[0]+' · '+items.length+'</h4><div class="sum">'+money(sum)+'</div>'+(items.length?items.map(function(x){return '<div class="kcard" draggable="true" data-drag="deal:'+x.id+'" data-a="odeal" data-id="'+x.id+'"><div class="t">'+esc(x.title)+'</div><div class="m">'+fday(x.date)+' · '+x.checklist.filter(function(c){return c.done}).length+'/'+x.checklist.length+' этапов</div>'+(x.commission?'<div class="c">'+money(x.commission)+'</div>':'')+'</div>'}).join(''):'<div class="none">Пусто — перетащите сюда карточку</div>')+'</div>'}).join('');
+return '<div class="vhead up"><div><h1>Сделки</h1><p>Перетаскивайте карточки между этапами (на телефоне — выбирайте этап в карточке). Чек-лист сделки внутри.</p></div><button class="btn pri" data-a="ndeal">'+ic('plus',15)+'Сделка</button></div><div class="kanban">'+cols+'</div>'}
+function vAna(){var d=D();
+if(!d.deals.length&&!d.objects.length)return '<div class="vhead up"><div><h1>Аналитика</h1><p>Комиссии, расходы и реклама по объектам — реальная маржа, а не котёл.</p></div></div>'+emptyBox('chart','Данных пока нет','Как только появятся сделки и расходы на рекламу, здесь будут графики доходов, расходов и маржи по объектам.','<button class="btn pri" data-a="ndeal">'+ic('plus',14)+'Создать сделку</button><button class="btn" data-a="nobj">'+ic('plus',14)+'Добавить объект</button>');
+var now=new Date(),months=[];for(var i=0;i<6;i++){var x=new Date(now.getFullYear(),now.getMonth()-5+i,1);months.push({m:x.getMonth(),y:x.getFullYear(),l:MS[x.getMonth()]})}
+var ser=months.map(function(mm){var ds=d.deals.filter(function(x){return x.stage==='Завершена'&&inM(x.date,mm.m,mm.y)});return{l:mm.l,inc:ds.reduce(function(s,x){return s+x.commission},0),exp:ds.reduce(function(s,x){return s+x.expenses},0)}});
+var max=1;ser.forEach(function(s){max=Math.max(max,s.inc,s.exp)});var W=560,H=220,bw=30,gap=(W-40)/6,bars='';
+ser.forEach(function(s,i){var x=30+i*gap,h1=Math.max(2,s.inc/max*(H-52)),h2=Math.max(2,s.exp/max*(H-52));bars+='<rect x="'+x+'" y="'+(H-30-h1)+'" width="'+bw+'" height="'+h1+'" rx="7" fill="#21201f"><title>'+s.l+': комиссии '+money(s.inc)+'</title></rect><rect x="'+(x+bw+4)+'" y="'+(H-30-h2)+'" width="'+bw+'" height="'+h2+'" rx="7" fill="#e1e4e8"><title>'+s.l+': расходы '+money(s.exp)+'</title></rect><text x="'+(x+bw+2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#9aa0a6" font-weight="600">'+s.l+'</text>'+(s.inc?'<text x="'+(x+bw/2)+'" y="'+(H-36-h1)+'" text-anchor="middle" font-size="10" fill="#21201f" font-weight="700">'+Math.round(s.inc/1000)+'к</text>':'')});
+var grid=[.25,.5,.75,1].map(function(p){var y=H-30-(H-52)*p;return '<line x1="24" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" stroke="#eef0f3"/>'}).join('');
+var ad=d.objects.slice().sort(function(a,b){return b.ad-a.ad}).slice(0,5);var am=1;ad.forEach(function(o){am=Math.max(am,o.ad)});
+var sc=STATUS.map(function(s){return{s:s,n:d.objects.filter(function(o){return o.status===s}).length,c:stC(s)}});var tot=Math.max(1,sc.reduce(function(a,b){return a+b.n},0)),off=0,C=2*Math.PI*44,don='';
+sc.forEach(function(x){var l=x.n/tot*C;don+='<circle r="44" cx="60" cy="60" fill="none" stroke="'+x.c+'" stroke-width="15" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"><title>'+x.s+': '+x.n+'</title></circle>';off+=l});
+return '<div class="vhead up"><div><h1>Аналитика</h1><p>Комиссии, расходы и реклама по объектам — реальная маржа, а не котёл.</p></div><button class="btn" data-a="ecsv">'+ic('down',14)+'Экспорт базы</button></div><div class="grid2"><div class="card panel up"><h3>Комиссии и расходы <span class="sub">6 месяцев</span></h3><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+grid+bars+'</svg><div class="legend" style="margin-top:10px"><span><i style="background:#21201f"></i>Комиссии</span><span><i style="background:#e1e4e8"></i>Расходы</span><span class="grow"></span><b style="color:var(--green)">Итог месяца: '+money(ser[5].inc-ser[5].exp)+'</b></div></div><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="card panel up" style="animation-delay:.06s"><h3>Реклама по объектам</h3>'+(ad.length?ad.map(function(o){return '<div class="hbar"><div class="lb"><span class="ell">'+esc(o.address.replace('Екатеринбург, ',''))+'</span><b>'+money(o.ad)+'</b></div><div class="tr"><div class="fl" style="width:'+(o.ad/am*100)+'%"></div></div></div>'}).join(''):'<div class="muted" style="font-size:13px">Добавьте объекты и расходы на продвижение.</div>')+'</div><div class="card panel up" style="animation-delay:.12s"><h3>Статусы базы</h3><div class="row" style="gap:20px;flex-wrap:wrap"><svg viewBox="0 0 120 120" width="116" height="116">'+don+'<text x="60" y="57" text-anchor="middle" font-size="21" font-weight="800" fill="#21201f">'+d.objects.length+'</text><text x="60" y="73" text-anchor="middle" font-size="9" fill="#9aa0a6" font-weight="700">ОБЪЕКТОВ</text></svg><div style="display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:var(--t2)">'+sc.map(function(x){return '<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+x.c+';margin-right:8px"></i>'+x.s+' · '+x.n+'</span>'}).join('')+'</div></div></div></div></div>'}
+function vSet(){var u=U(),d=D();
+var counts='Объектов: '+d.objects.length+' · Клиентов: '+d.clients.length+' · Записей: '+d.events.length+' · Сделок: '+d.deals.length;
+return '<div class="vhead up"><div><h1>Настройки</h1><p>Аккаунт, данные, импорт, напоминания и распространение приложения.</p></div></div><div class="grid2 up"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">'+
+'<div class="card panel"><h3>Аккаунт</h3><div class="row" style="margin-bottom:12px"><span class="avat" style="width:46px;height:46px;flex:0 0 46px;font-size:18px">'+esc(u.name[0])+'</span><div class="grow"><b style="font-size:15px">'+esc(u.name)+'</b><div class="muted ell" style="font-size:12px">'+esc(u.email)+' · '+esc(u.city)+'</div></div>'+(u.demo?'<span class="tag" style="background:var(--ambert);color:var(--amber)">демо</span>':'<span class="tag" style="background:var(--greent);color:var(--green)">мой аккаунт</span>')+'</div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-a="reg">'+ic('plus',13)+'Создать аккаунт</button>'+(u.demo?'':'<button class="btn sm" data-a="demo">'+ic('spark',13)+'Открыть демо</button>')+'<button class="btn sm danger" data-a="logout">'+ic('out',13)+'Выйти</button></div></div>'+
+'<div class="card panel"><h3>Данные</h3><p class="muted" style="font-size:12.5px;margin-bottom:11px">'+counts+'. База хранится в этом браузере; файл бэкапа переносит её на другое устройство.</p><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-a="ejson">'+ic('file',13)+'Бэкап .json</button><button class="btn sm" data-a="ifile">'+ic('up',13)+'Восстановить</button><button class="btn sm" data-a="ecsv">'+ic('down',13)+'Excel (CSV)</button></div><div class="sep"></div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-a="loaddemo">'+ic('spark',13)+'Загрузить примеры</button><button class="btn sm danger" data-a="wipe">'+ic('trash',13)+'Очистить базу</button></div><p class="muted" style="font-size:12px;margin-top:9px">«Очистить базу» удалит объекты, клиентов, записи и сделки этого аккаунта. Действие можно отменить сразу после удаления.</p></div>'+
+'<div class="card panel"><h3>Импорт базы</h3><p class="muted" style="font-size:12.5px;margin-bottom:11px">Excel, Google-таблицы и тексты объявлений Авито / Циан.</p><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-a="ifile">'+ic('file',13)+'Файл CSV / JSON</button><button class="btn sm" data-a="ipaste">'+ic('copy',13)+'Вставка из таблицы</button><button class="btn sm" data-a="iavito">'+ic('link',13)+'Текст объявления</button></div></div>'+
+'<div class="card panel"><h3>Напоминания</h3><div class="setrow"><div class="grow"><b>Push-уведомления</b><p>'+(NF?(NF.permission==='granted'?'Разрешены в этом браузере':'Разрешение не выдано'):'Браузер без push — работают внутренние уведомления')+'</p></div><button class="btn sm" data-a="push">'+(NF&&NF.permission==='granted'?'Включено':'Включить')+'</button></div><div class="setrow"><div class="grow"><b>Звук напоминаний</b><p>Мягкий двухнотный сигнал</p></div><button class="switch '+(S.sound?'on':'')+'" data-a="sound" role="switch"></button></div><div class="setrow"><div class="grow"><b>Напоминать по умолчанию за</b><p>Для новых записей календаря</p></div><select data-c="lead" style="width:auto"><option value="15" '+(d.settings.lead===15?'selected':'')+'>15 мин</option><option value="30" '+(d.settings.lead===30?'selected':'')+'>30 мин</option><option value="60" '+(d.settings.lead===60?'selected':'')+'>1 час</option><option value="1440" '+(d.settings.lead===1440?'selected':'')+'>1 день</option></select></div><button class="btn sm" data-a="ptest">'+ic('bell',13)+'Тест</button></div></div>'+
+'<div style="display:flex;flex-direction:column;gap:14px;min-width:0">'+
+'<div class="card panel"><h3>'+ic('rocket',16)+'Как дать приложение людям</h3><div class="step"><span class="n">1</span><div><b>Отправьте ссылку риелторам</b><p>Каждый создаёт свой аккаунт — база пустая, заполняет сам. Данные одного человека не видны другим.</p></div></div><div class="step"><span class="n">2</span><div><b>iPhone: Safari → «На экран Домой»</b><p>Android: Chrome → «Установить». Приложение работает без App Store и без оплаты.</p></div></div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-a="copylink">'+ic('link',13)+'Скопировать ссылку</button><button class="btn sm" data-a="shareapp">'+ic('share',13)+'Поделиться</button><button class="btn sm pri" data-a="install">'+ic('apple',13)+'Инструкция</button></div></div>'+
+'</div></div>'}
+function auth(){var reg=S.atab==='register';
+var pts=[['bld','var(--amber)','<b>Своя база с нуля</b> — новый аккаунт пустой, никаких чужих данных.'],['cal','var(--blue)','<b>Показы и напоминания</b> — пуш, капсула под Dynamic Island и родной календарь.'],['chart','var(--green)','<b>Аналитика денег</b> — комиссии, расходы и рекламные затраты по объектам.'],['cloud','var(--vio)','<b>Одна база на всех устройствах</b> — файл бэкапа переносит базу на телефон и ноут.']].map(function(p){return '<div class="pt"><span class="ic" style="color:'+p[1]+'">'+ic(p[0],16)+'</span><span>'+p[2]+'</span></div>'}).join('');
+var last=DB.users.filter(function(u){return!u.demo});
+return '<div class="auth"><div class="brand"><div class="row">'+LOGO(44)+'<b style="font-size:21px;letter-spacing:-.02em">Ключница</b></div><h1>Вся недвижимость под контролем</h1><div>'+pts+'</div></div><div class="fs"><div class="fb up"><div class="tabs"><button data-a="atab" data-v="login" class="'+(!reg?'on':'')+'">Вход</button><button data-a="atab" data-v="register" class="'+(reg?'on':'')+'">Создать аккаунт</button></div><form data-f="'+(reg?'reg':'login')+'">'+(reg?'<div style="margin-bottom:13px"><label class="f">Фамилия Имя Отчество</label><input name="name" placeholder="Ковалёва Дарья Андреевна" required></div>':'')+'<div style="margin-bottom:13px"><label class="f">Email</label><input name="email" type="email" placeholder="you@realty.ru" required></div><div style="margin-bottom:13px"><label class="f">Пароль</label><input name="pass" type="password" placeholder="минимум 6 символов" required></div>'+(reg?'<div style="margin-bottom:13px"><label class="f">Город</label><input name="city" value="Екатеринбург"></div>':'')+'<button class="btn pri" type="submit" style="width:100%;height:46px">'+(reg?'Создать пустой аккаунт':'Войти')+'</button><div class="err">'+esc(S.aerr)+'</div></form><button class="btn" style="width:100%" data-a="demo">'+ic('spark',14)+'Посмотреть демо с примерами</button>'+
+(last.length?'<div class="sep"></div><label class="f">Аккаунты на этом устройстве</label>'+last.slice(0,3).map(function(u){return '<button class="callrow" data-a="quick" data-id="'+u.id+'"><span class="ic">'+esc(u.name[0])+'</span><span class="grow">'+esc(u.name)+'</span>'+ic('r',15)+'</button>'}).join(''):'')+
+'<div class="free"><b>Бесплатно навсегда</b> · без App Store и без карты<br>новый аккаунт создаётся пустым — вы заполняете его сами</div></div></div></div>'}
+function layer(){var h='';if(S.drawer||S.modal||S.menu||S.sheet)h+='<div class="scrim" data-a="close"></div>';if(S.drawer)h+=drawer();if(S.modal)h+=modal();if(S.menu)h+=menu();if(S.sheet)h+=sheet();if(S.lb)h+=lb();$('#layer').innerHTML=h}
+function fld(l,n,v,t,x){return '<div><label class="f">'+l+'</label><input name="'+n+'" type="'+(t||'text')+'" value="'+esc(v==null?'':v)+'" '+(x||'')+'></div>'}
+function sel(l,n,o,v){return '<div><label class="f">'+l+'</label><select name="'+n+'">'+o.map(function(x){return '<option '+(x===v?'selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'}
+function drawer(){var d=D(),dr=S.drawer,t='',b='';
+if(dr.k==='obj'){var o=dr.id?d.objects.find(function(x){return x.id===dr.id}):null;t=o?'Карточка объекта':'Новый объект';
+var thumbs=o?'<div class="thumbs">'+(o.photos||[]).map(function(p,i){return '<div class="thumb"><img src="'+p+'" alt=""><button data-a="dphoto" data-id="'+o.id+'" data-i="'+i+'" title="Удалить фото">'+ic('x',11)+'</button></div>'}).join('')+'</div>':'';
+b=(o?'<div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;cursor:zoom-in" data-a="lb" data-id="'+o.id+'">'+pic(o,0)+'</div>'+thumbs+'<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><button class="btn sm pri" data-a="upphoto" data-id="'+o.id+'">'+ic('cam',13)+'Загрузить фото</button><button class="btn sm" data-a="lb" data-id="'+o.id+'">'+ic('eye',13)+'Галерея ('+picCount(o)+')</button><button class="btn sm" data-a="map" data-id="'+o.id+'">'+ic('pin',13)+'Карта</button><button class="btn sm" data-a="move" data-id="'+o.id+'" data-dir="-1">'+ic('up',13)+'Выше</button><button class="btn sm" data-a="move" data-id="'+o.id+'" data-dir="1">'+ic('down',13)+'Ниже</button></div>':'<p class="muted" style="font-size:12.5px;margin-bottom:12px">После сохранения можно загрузить свои фото и открыть адрес на карте.</p>')+
+'<form data-f="obj" data-id="'+(o?o.id:'')+'"><div class="fgrid"><div class="full">'+fld('Адрес','address',o?o.address:'','text','required placeholder="Екатеринбург, ул. Малышева 128"')+'</div>'+sel('Тип','type',['Квартира','Апартаменты','Дом','Комната'],o?o.type:'Квартира')+sel('Операция','op',['Продажа','Аренда'],o?o.op:'Продажа')+fld('Цена, ₽','price',o?o.price:'','number','required min="0"')+fld('Реклама, ₽','ad',o?o.ad:'','number','min="0" placeholder="0"')+fld('Площадь, м²','area',o?o.area:'','number','step="0.1" required')+fld('Комнат','rooms',o?o.rooms:'','number','min="0" placeholder="1"')+fld('Этаж','floor',o?o.floor:'','number','min="1" placeholder="1"')+fld('Этажей в доме','floors',o?o.floors:'','number','min="1" placeholder="9"')+sel('Статус','status',STATUS,o?o.status:'В продаже')+sel('Сегмент','seg',['Вторичка','Новостройка'],o&&o.seg?o.seg:'Вторичка')+sel('Интерьер','art',['Гостиная','Кухня','Спальня','Дом'],o&&o.art?{living:'Гостиная',kitchen:'Кухня',bed:'Спальня',house:'Дом'}[o.art]||'Гостиная':'Гостиная')+'<div class="full"><label class="f">Описание</label><textarea name="desc" rows="3" placeholder="Кухня-гостиная, ремонт, документы…">'+esc(o?o.desc:'')+'</textarea></div><div class="full"><label class="f">Быстрый импорт: текст объявления</label><textarea name="imp" rows="2" placeholder="Вставьте текст с Авито / Циан — разберём адрес, цену и площадь"></textarea></div></div><div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn pri" type="submit">'+ic('chk',14)+'Сохранить</button>'+(o?'<button type="button" class="btn danger" data-a="del" data-k="objects" data-id="'+o.id+'">'+ic('trash',13)+'Удалить</button>':'')+'</div></form>'+
+(o?'<div class="sep"></div><label class="f">Связанные клиенты</label>'+(d.clients.filter(function(c){return c.linked.indexOf(o.id)>-1}).map(function(c){return '<div class="evrow" data-a="ocli" data-id="'+c.id+'"><span class="grow tt">'+esc(c.name)+'</span><span class="tag" style="background:'+rB(c.role)+';color:'+rC(c.role)+'">'+esc(c.role)+'</span></div>'}).join('')||'<div class="muted" style="font-size:13px">Пока никто не связан.</div>'):'')}
+if(dr.k==='cli'){var c=dr.id?d.clients.find(function(x){return x.id===dr.id}):null;t=c?'Клиент':'Новый клиент';var role=c?c.role:'Покупатель';var rent=(role==='Арендатор'||role==='Арендодатель');
+b='<form data-f="cli" data-id="'+(c?c.id:'')+'"><div class="fgrid"><div class="full">'+fld('Фамилия Имя Отчество','name',c?c.name:'','text','required placeholder="Савельев Игорь Петрович"')+'</div>'+sel('Роль','role',['Покупатель','Продавец','Арендатор','Арендодатель'],role)+fld('Телефон','phone',c?c.phone:'','tel','placeholder="+7 912 345-67-89"')+fld('Почта','email',c?c.email:'','email','placeholder="client@mail.ru"')+'<div class="full">'+fld('Соцсети / мессенджер','tg',c?c.tg:'','text','placeholder="@nickname или ссылка t.me / vk.com"')+'</div>'+fld('Бюджет, ₽','budget',c&&c.wish?c.wish.budget:'','number','min="0" placeholder="0"')+fld('Комнат','wrooms',c&&c.wish?c.wish.rooms:'','number','min="0" placeholder="0"')+sel('Операция','wop',['Покупка','Продажа','Аренда'],c&&c.wish?c.wish.op:opFor(role))+'<div class="full" style="'+(rent?'display:none':'')+'">'+sel('Сегмент','wseg',['Любой','Новостройка','Вторичка'],c&&c.wish&&c.wish.seg?c.wish.seg:'Любой')+'</div><div class="full"><label class="f">Заметка / пожелания</label><textarea name="note" rows="3">'+esc(c?c.note:'')+'</textarea></div></div><div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn pri" type="submit">'+ic('chk',14)+'Сохранить</button>'+(c?'<button type="button" class="btn" data-a="share" data-id="'+c.id+'">'+ic('share',13)+'Подборка</button><button type="button" class="btn danger" data-a="del" data-k="clients" data-id="'+c.id+'">'+ic('trash',13)+'</button>':'')+'</div></form>'+
+(c?'<div class="sep"></div><label class="f">Объекты клиента</label>'+(d.objects.filter(function(o){return c.linked.indexOf(o.id)>-1}).map(function(o){return '<div class="evrow" data-a="oobj" data-id="'+o.id+'"><span class="grow"><span class="tt">'+esc(o.address)+'</span><br><span class="mt">'+money(o.price)+'</span></span>'+tag(o)+'</div>'}).join('')||'<div class="muted" style="font-size:13px">Объекты не связаны.</div>')+'<div class="row" style="margin-top:10px"><select id="linko">'+d.objects.filter(function(o){return c.linked.indexOf(o.id)===-1}).map(function(o){return '<option value="'+o.id+'">'+esc(o.address)+'</option>'}).join('')+'</select><button class="btn sm" data-a="link" data-id="'+c.id+'">'+ic('link',13)+'Связать</button></div>':'')}
+if(dr.k==='evt'){var e=dr.id?d.events.find(function(x){return x.id===dr.id}):null;t=e?'Запись':'Новая запись';
+b='<form data-f="evt" data-id="'+(e?e.id:'')+'"><div class="fgrid">'+sel('Тип','type',['Показ','Встреча','Звонок','Задача'],e?e.type:'Показ')+fld('Время','time',e?e.time:'12:00','time','required')+'<div class="full">'+fld('Название','title',e?e.title:'','text','required placeholder="Показ: Малышева 128 с Игорем"')+'</div>'+fld('Дата','date',e?e.date:S.day,'date','required')+'<div><label class="f">Напоминание</label><select name="remind"><option value="0" '+(e&&e.remind===0?'selected':'')+'>Без напоминания</option><option value="15" '+(e&&e.remind===15?'selected':'')+'>За 15 мин</option><option value="30" '+(e&&e.remind===30||!e?'selected':'')+'>За 30 мин</option><option value="60" '+(e&&e.remind===60?'selected':'')+'>За 1 час</option><option value="1440" '+(e&&e.remind===1440?'selected':'')+'>За 1 день</option></select></div><div class="full"><label class="f">Клиент</label><select name="clientId"><option value="">—</option>'+d.clients.map(function(c){return '<option value="'+c.id+'" '+(e&&e.clientId===c.id?'selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select></div><div class="full"><label class="f">Объект</label><select name="objId"><option value="">—</option>'+d.objects.map(function(o){return '<option value="'+o.id+'" '+(e&&e.objId===o.id?'selected':'')+'>'+esc(o.address)+'</option>'}).join('')+'</select></div><div class="full"><label class="f">Заметка</label><textarea name="note" rows="2">'+esc(e?e.note:'')+'</textarea></div></div><div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn pri" type="submit">'+ic('chk',14)+'Сохранить</button>'+(e?'<button type="button" class="btn" data-a="ics" data-id="'+e.id+'">'+ic('cal',13)+'В календарь .ics</button><button type="button" class="btn danger" data-a="del" data-k="events" data-id="'+e.id+'">'+ic('trash',13)+'</button>':'')+'</div></form><p class="muted" style="font-size:12px;margin-top:12px">Напоминание придёт пушем, капсулой сверху и со звуком. «В календарь» добавляет событие в родной календарь iPhone — оно будит даже при закрытом приложении.</p>'}
+if(dr.k==='deal'){var x=dr.id?d.deals.find(function(v){return v.id===dr.id}):null;t=x?'Сделка':'Новая сделка';
+b='<form data-f="deal" data-id="'+(x?x.id:'')+'"><div class="fgrid"><div class="full">'+fld('Название','title',x?x.title:'','text','required placeholder="Щорса 54 · продажа"')+'</div>'+sel('Этап','stage',['Подготовка','Активная','Завершена','Отменена'],x?x.stage:'Подготовка')+fld('Дата','date',x?x.date:today(),'date')+fld('Комиссия, ₽','commission',x?x.commission:'','number','min="0" placeholder="0"')+fld('Расходы, ₽','expenses',x?x.expenses:'','number','min="0" placeholder="0"')+'</div>'+(x&&x.checklist?'<div class="sep"></div><label class="f">Чек-лист сделки</label>'+x.checklist.map(function(c,i){return '<div class="setrow" style="cursor:pointer" data-a="chk" data-id="'+x.id+'" data-i="'+i+'"><span class="switch '+(c.done?'on':'')+'" style="pointer-events:none"></span><span class="grow" style="font-size:13px;font-weight:600;'+(c.done?'color:var(--t3);text-decoration:line-through':'')+'">'+esc(c.t)+'</span></div>'}).join(''):'')+'<div class="row" style="margin-top:16px"><button class="btn pri" type="submit">'+ic('chk',14)+'Сохранить</button>'+(x?'<button type="button" class="btn danger" data-a="del" data-k="deals" data-id="'+x.id+'">'+ic('trash',13)+'</button>':'')+'</div></form>'}
+return '<aside class="drawer"><div class="dh"><h3>'+esc(t)+'</h3><button class="btn icon ghost" data-a="dclose">'+ic('x',16)+'</button></div><div class="db">'+b+'</div></aside>'}
+function modal(){var m=S.modal,d=D();
+if(m==='confirm'&&S.confirm)return '<div class="modal"><div class="box" style="width:min(440px,100%)"><div class="mh">'+ic('warn',19)+'<h3>'+esc(S.confirm.title)+'</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><p class="muted" style="font-size:13.5px;margin-bottom:16px">'+esc(S.confirm.text)+'</p><div class="row" style="flex-wrap:wrap"><button class="btn danger" data-a="confyes">'+ic('chk',14)+esc(S.confirm.ok||'Подтвердить')+'</button><button class="btn" data-a="mclose">Отмена</button></div></div></div></div>';
+if(m==='call'&&S.callId){var c=d.clients.find(function(x){return x.id===S.callId});if(!c)return '';var ph=c.phone||'';var sh=socHref(c);
+return '<div class="modal"><div class="box" style="width:min(420px,100%)"><div class="mh">'+ic('phone',19)+'<h3>'+esc(c.name)+'</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><div style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px">'+esc(ph||'Номер не указан')+'</div>'+
+(ph?'<a class="callrow" href="tel:'+esc(ph)+'"><span class="ic" style="color:var(--green)">'+ic('phone',17)+'</span><span class="grow">Позвонить</span>'+ic('r',15)+'</a><a class="callrow" href="https://wa.me/'+esc(ph.replace(/\D/g,''))+'" target="_blank" rel="noopener"><span class="ic" style="color:var(--green)">'+ic('chat',17)+'</span><span class="grow">Написать в WhatsApp</span>'+ic('r',15)+'</a><button class="callrow" data-a="copyphone" data-id="'+c.id+'"><span class="ic" style="color:var(--blue)">'+ic('copy',17)+'</span><span class="grow">Скопировать номер</span></button>':'')+
+(sh?'<a class="callrow" href="'+esc(sh)+'" target="_blank" rel="noopener"><span class="ic" style="color:var(--blue)">'+ic('send',17)+'</span><span class="grow">Открыть соцсеть / мессенджер</span>'+ic('r',15)+'</a>':'')+
+(c.email?'<a class="callrow" href="mailto:'+esc(c.email)+'"><span class="ic" style="color:var(--amber)">'+ic('mail',17)+'</span><span class="grow">Написать на почту</span>'+ic('r',15)+'</a>':'')+
+'<button class="btn" style="width:100%;margin-top:6px" data-a="mclose">Закрыть</button></div></div></div>'}
+if(m==='install')return '<div class="modal"><div class="box"><div class="mh">'+ic('apple',19)+'<h3>Установка — бесплатно</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><div class="step"><span class="n">1</span><div><b>iPhone: откройте сайт в Safari</b><p>Именно Safari, не Chrome: только он ставит веб-приложения на экран «Домой».</p></div></div><div class="step"><span class="n">2</span><div><b>«Поделиться» → «На экран Домой»</b><p>Квадрат со стрелкой вверх внизу экрана. Появится иконка Ключницы.</p></div></div><div class="step"><span class="n">3</span><div><b>Запускайте с иконки</b><p>Полный экран без адресной строки. Шапка и меню отступают на высоту Dynamic Island и notch — текст никогда не прячется под вырез.</p></div></div><div class="step"><span class="n">4</span><div><b>Разрешите уведомления</b><p>iOS 16.4+ даёт установленному приложению push-напоминания. Напоминание также показывается чёрной капсулой под островком.</p></div></div><div class="step"><span class="n">5</span><div><b>Android: Chrome → меню → «Установить приложение»</b><p>Тот же интерфейс и те же данные через файл бэкапа.</p></div></div><div class="row" style="margin-top:14px"><button class="btn pri" data-a="push">'+ic('bell',14)+'Разрешить уведомления</button><button class="btn" data-a="mclose">Понятно</button></div></div></div></div>';
+if(m==='notif'){var rows=d.notifs.map(function(n){var c={reminder:'var(--amber)',system:'var(--blue)',deal:'var(--green)',share:'var(--vio)'}[n.kind]||'var(--t2)';var i={reminder:'clock',system:'info',deal:'deal',share:'eye'}[n.kind]||'bell';return '<div class="nrow '+(n.read?'':'unread')+'" data-a="nread" data-id="'+n.id+'"><span class="ic" style="color:'+c+'">'+ic(i,15)+'</span><span class="grow"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p><span class="tm">'+ago(n.ts)+'</span></span></div>'}).join('');
+return '<div class="modal"><div class="box"><div class="mh">'+ic('bell',19)+'<h3>Уведомления</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><div class="row" style="flex-wrap:wrap;margin-bottom:14px"><button class="btn sm" data-a="nall">'+ic('chk',13)+'Прочитать все</button><button class="btn sm" data-a="ptest">'+ic('bell',13)+'Тест</button><button class="btn sm danger" data-a="nclear">'+ic('trash',13)+'Очистить</button></div>'+(rows||'<div class="empty"><b>Тишина</b>Напоминания о показах появятся здесь.</div>')+'</div></div></div>'}
+if(m==='share'&&S.share){var c2=d.clients.find(function(x){return x.id===S.share.cid});if(!c2)return '';var objs=d.objects.filter(function(o){return S.share.pick.has(o.id)}),u=U();
+var chips=d.objects.filter(function(o){return o.status!=='Снят'}).map(function(o){return '<button class="chip '+(S.share.pick.has(o.id)?'on':'')+'" data-a="stog" data-id="'+o.id+'">'+esc(o.address.replace('Екатеринбург, ',''))+' · '+money(o.price)+'</button>'}).join('');
+var page=objs.length?'<div style="border:1px solid var(--line);border-radius:18px;overflow:hidden"><div style="padding:14px 18px;background:var(--yel);display:flex;gap:10px;align-items:center">'+LOGO(24)+'<div style="min-width:0"><b style="font-size:14px">Ключница · подборка</b><div style="font-size:11px;color:var(--t2)">'+esc(u.name)+' · для '+esc(c2.name)+'</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px;background:var(--card2)">'+objs.map(function(o){return '<div style="background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0"><div style="aspect-ratio:16/9">'+pic(o,0)+'</div><div style="padding:10px 12px;font-size:12px"><b style="font-size:13px;display:block">'+esc(o.address)+'</b><div class="muted">'+o.area+' м² · '+o.rooms+' комн. · '+o.floor+'/'+o.floors+' эт.</div><div style="font-weight:800;margin-top:4px">'+money(o.price)+(o.op==='Аренда'?'/мес':'')+'</div></div></div>'}).join('')+'</div><div style="padding:12px 16px;background:#fff;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b>'+esc(u.name)+'</b> · ваш риелтор</span></div></div>':emptyBox('bld','Выберите объекты','Отметьте хотя бы один объект выше — или сначала добавьте объекты в базу.','');
+return '<div class="modal"><div class="box wide"><div class="mh">'+ic('share',19)+'<h3>Подборка · '+esc(c2.name)+'</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><p class="muted" style="font-size:13px;margin-bottom:12px">Отметьте объекты — клиент получит витрину со связью с вами. Ваш приватный «мини-Авито».</p><div class="row" style="flex-wrap:wrap;gap:7px;margin-bottom:15px">'+chips+'</div>'+page+'<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-a="scopy" '+(objs.length?'':'disabled')+'>'+ic('copy',14)+'Скопировать текст</button><button class="btn" data-a="ssend" '+(objs.length?'':'disabled')+'>'+ic('send',14)+'Отправить клиенту</button></div></div></div></div>'}
+if(m==='sview')return '<div class="modal"><div class="box" style="width:min(420px,100%)"><div class="mh"><h3>Сохранить вид</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><form data-f="sview"><label class="f">Название</label><input name="name" placeholder="Например: Дорогие в продаже" required><div class="row" style="margin-top:13px"><button class="btn pri" type="submit">Сохранить</button></div></form><p class="muted" style="font-size:12px;margin-top:11px">Сохранятся поиск, фильтры и сортировка объектов.</p></div></div></div>';
+if(m==='ipaste'||m==='iavito'){var av=m==='iavito';return '<div class="modal"><div class="box"><div class="mh">'+ic(av?'link':'copy',19)+'<h3>'+(av?'Импорт объявления':'Вставка из таблицы')+'</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><p class="muted" style="font-size:13px;margin-bottom:10px">'+(av?'Скопируйте текст объявления из Авито, Циан или чата и вставьте: разберём адрес, цену, площадь и комнаты.':'Скопируйте строки из Excel или Google-таблицы (с заголовками или без) и вставьте: определим разделитель и колонки.')+'</p><form data-f="'+(av?'iavito':'ipaste')+'"><textarea name="text" rows="7" placeholder="'+(av?'Продажа 2-к. квартиры, 64,5 м², 7/16 эт. Екатеринбург, ул. Малышева 128. Цена 12 400 000 ₽…':'Адрес;Цена;Площадь;Комнаты&#10;Екатеринбург, ул. Ленина 24;7500000;44;1')+'"></textarea><div class="row" style="margin-top:13px"><button class="btn pri" type="submit">'+(av?'Разобрать и добавить':'Предпросмотр и импорт')+'</button></div></form></div></div></div>'}
+if(m==='prev'&&S.prev){var rows2=S.prev.slice(0,30).map(function(r){return '<div style="padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.5px"><b>'+esc(r.address)+'</b> <span class="muted">· '+money(r.price)+' · '+r.area+' м² · '+r.rooms+' комн.</span></div>'}).join('');return '<div class="modal"><div class="box"><div class="mh">'+ic('file',19)+'<h3>Импорт: '+S.prev.length+' объект(ов)</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb"><div style="max-height:290px;overflow-y:auto;border:1px solid var(--line);border-radius:14px">'+rows2+'</div><div class="row" style="margin-top:14px"><button class="btn pri" data-a="iconfirm">'+ic('chk',14)+'Добавить в базу</button><button class="btn" data-a="mclose">Отмена</button></div></div></div></div>'}
+if(m==='map'&&S.mapId){var o2=d.objects.find(function(x){return x.id===S.mapId});if(!o2)return '';var g=o2.geo;var fr=g?'<iframe id="mapif" title="Карта" onload="window.__ml=1" src="https://www.openstreetmap.org/export/embed.html?bbox='+(g[1]-0.008)+','+(g[0]-0.005)+','+(g[1]+0.008)+','+(g[0]+0.005)+'&layer=mapnik&marker='+g[0]+','+g[1]+'"></iframe>':'<div class="mapload">'+ic('pin',15)+'Определяем координаты…</div>';
+return '<div class="modal"><div class="box"><div class="mh">'+ic('pin',19)+'<h3 style="font-size:15px">'+esc(o2.address)+'</h3><button class="btn icon ghost" data-a="mclose">'+ic('x',16)+'</button></div><div class="mb mapbox">'+fr+'<div class="row" style="margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="https://yandex.ru/maps/?text='+encodeURIComponent(o2.address)+'" target="_blank" rel="noopener">'+ic('pin',13)+'Яндекс.Карты</a><a class="btn sm" href="https://2gis.ru/search/'+encodeURIComponent(o2.address)+'" target="_blank" rel="noopener">2GIS</a><button class="btn sm" data-a="geo" data-id="'+o2.id+'">'+ic('spark',13)+'Обновить координаты</button></div></div></div></div>'}
+return ''}
+function menu(){var u=U();var it=[['nav','settings','gear','Настройки'],['install','','apple','Установка на телефон'],['bell','','bell','Уведомления'],['reg','','plus','Создать аккаунт'],['logout','','out','Выйти']].map(function(x){return '<button style="width:100%;display:flex;gap:10px;align-items:center;height:40px;padding:0 11px;border-radius:11px;font-weight:600;font-size:14px;color:var(--t2)" data-a="'+x[0]+'" '+(x[1]?'data-v="'+x[1]+'"':'')+'>'+ic(x[2],16)+x[3]+'</button>'}).join('');
+return '<div class="card" style="position:fixed;top:calc(58px + var(--sat) + 6px);right:14px;z-index:43;width:min(256px,calc(100vw - 28px));animation:pop .2s both"><div style="padding:14px 16px;border-bottom:1px solid var(--line)"><b style="font-size:14px">'+esc(u.name)+'</b><div class="muted ell" style="font-size:12px">'+esc(u.email)+'</div><div style="margin-top:6px">'+(u.demo?'<span class="tag" style="background:var(--ambert);color:var(--amber)">демо-режим</span>':'<span class="tag" style="background:var(--greent);color:var(--green)">мой аккаунт</span>')+'</div></div><div style="padding:7px">'+it+'</div></div>'}
+function sheet(){var it=[['nav','deals','deal','Сделки'],['nav','analytics','chart','Аналитика'],['nav','settings','gear','Настройки'],['bell','','bell','Уведомления'],['install','','apple','Установить'],['reg','','plus','Аккаунт']].map(function(x){return '<button class="btn" data-a="'+x[0]+'" '+(x[1]?'data-v="'+x[1]+'"':'')+'>'+ic(x[2],15)+'<span>'+x[3]+'</span></button>'}).join('');return '<div class="sheetwrap"><div class="card sheetfix"><div class="g">'+it+'</div></div></div>'}
+function lb(){var o=D().objects.find(function(x){return x.id===S.lb.id});if(!o)return '';var n=picCount(o);var i=Math.min(S.lb.i,n-1);
+var dots='';for(var k=0;k<n;k++)dots+='<i class="'+(k===i?'on':'')+'" data-a="lbg" data-v="'+k+'"></i>';
+return '<div class="lb"><div class="t2"><button class="btn icon ghost" style="color:#fff" data-a="lbc">'+ic('x',17)+'</button><b style="font-size:14px;flex:1;min-width:0">'+esc(o.address)+'</b><span style="color:rgba(255,255,255,.7);font-size:12px;flex:0 0 auto">'+(i+1)+' / '+n+'</span></div><div class="stage" id="lbs">'+pic(o,i)+(i>0?'<button class="navb" style="left:12px" data-a="lbp">'+ic('l',18)+'</button>':'')+(i<n-1?'<button class="navb" style="right:12px" data-a="lbn">'+ic('r',18)+'</button>':'')+'</div><div class="dots">'+dots+'</div></div>'}
+function geo(o){return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ru&q='+encodeURIComponent(o.address)).then(function(r){return r.json()}).then(function(j){if(j&&j[0]){o.geo=[parseFloat(j[0].lat),parseFloat(j[0].lon)];save();return o.geo}return null}).catch(function(){return null})}
+function openMap(id){var o=D().objects.find(function(x){return x.id===id});if(!o)return;S.modal='map';S.mapId=id;S.drawer=null;window.__ml=0;layer();
+if(!o.geo)geo(o).then(function(g){o.geo=g||[56.8389,60.6057];save();if(S.modal==='map')layer()});
+setTimeout(function(){if(S.modal==='map'&&!window.__ml){var f=$('#mapif');if(f)f.outerHTML='<div class="mapload">'+ic('pin',15)+'Карта не загрузилась в этом окне — откройте адрес в Яндекс.Картах или 2GIS кнопками ниже.</div>'}},5000)}
+function dl(name,content,type){var b=new Blob([content],{type:type||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+function ics(e){var local=e.date.replace(/-/g,'')+'T'+(e.time||'09:00').replace(':','')+'00';return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kluchnica//RU','BEGIN:VEVENT','UID:'+e.id+'@kluchnica','DTSTART:'+local,'SUMMARY:'+e.title,'DESCRIPTION:'+(e.note||'Ключница'),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT'+(e.remind||30)+'M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function ecsv(){var d=D();if(!d.objects.length){toast('База объектов пустая — нечего выгружать','warn');return}var head=['Адрес','Тип','Операция','Цена','Площадь','Комнаты','Этаж','Этажей','Статус','Реклама','Описание'];var rows=d.objects.map(function(o){return[o.address,o.type,o.op,o.price,o.area,o.rooms,o.floor,o.floors,o.status,o.ad,(o.desc||'').replace(/[\r\n;]+/g,' ')]});var csv='\uFEFF'+[head].concat(rows).map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');dl('kluchnica-objects.csv',csv,'text/csv;charset=utf-8');toast('Excel-файл (CSV) сохранён')}
+function ejson(){dl('kluchnica-backup.json',JSON.stringify({app:'kluchnica',v:10,user:{name:U().name,email:U().email,city:U().city,plan:U().plan},data:D()}),'application/json');toast('Бэкап .json сохранён')}
+function addPhotos(id,files){var o=D().objects.find(function(x){return x.id===id});if(!o)return;o.photos=o.photos||[];
+var list=Array.prototype.slice.call(files,0,6);var pending=list.length;
+if(!pending){toast('Не выбраны файлы','warn');return}
+list.forEach(function(f){if(!/^image\//.test(f.type)){pending--;return}
+var r=new FileReader();
+r.onload=function(){var img=new Image();
+img.onload=function(){var max=900,w=img.width,h=img.height,k=Math.min(1,max/Math.max(w,h));
+var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+o.photos.push(c.toDataURL('image/jpeg',0.72));
+if(JSON.stringify(DB).length>4.5e6){o.photos.pop();toast('Фото слишком большое для локального хранилища — удалите старые фото','warn')}
+pending--;if(pending<=0){save();view();layer();toast('Фото добавлены: '+o.photos.length)}};
+img.onerror=function(){pending--;if(pending<=0){view();layer()}};
+img.src=String(r.result)};
+r.readAsDataURL(f)})}
+function pTable(text){var lines=text.split(/\r?\n/).filter(function(l){return l.trim()});if(!lines.length)return[];var del=';',best=0;[';','\t',','].forEach(function(dd){var c=lines[0].split(dd).length;if(c>best){best=c;del=dd}});var grid=lines.map(function(l){return l.split(del).map(function(s){return s.trim().replace(/^"|"$/g,'')})});var start=0,map={address:0,price:1,area:2,rooms:3,floor:4,floors:5,status:6,type:7,op:8};var h=grid[0].join(' ').toLowerCase();
+if(/адрес|цена|площадь|address|price/.test(h)){start=1;map={};grid[0].forEach(function(c,i){c=c.toLowerCase();if(/адрес|address/.test(c))map.address=i;else if(/цена|price|стоим/.test(c))map.price=i;else if(/площ|area/.test(c))map.area=i;else if(/комнат|rooms/.test(c))map.rooms=i;else if(/этажей|floors/.test(c))map.floors=i;else if(/этаж|floor/.test(c))map.floor=i;else if(/статус|status/.test(c))map.status=i;else if(/тип|type/.test(c))map.type=i;else if(/операци|op/.test(c))map.op=i})}
+function num(v){return parseFloat(String(v==null?'':v).replace(/[^\d.,]/g,'').replace(',','.'))||0}
+return grid.slice(start).filter(function(r){return r.some(function(c){return c})}).map(function(r){return{address:r[map.address]||'',price:num(r[map.price]),area:num(r[map.area]),rooms:Math.round(num(r[map.rooms]))||1,floor:Math.round(num(r[map.floor]))||1,floors:Math.round(num(r[map.floors]))||9,status:STATUS.indexOf(r[map.status])>-1?r[map.status]:'В продаже',type:['Квартира','Апартаменты','Дом','Комната'].indexOf(r[map.type])>-1?r[map.type]:'Квартира',op:r[map.op]==='Аренда'?'Аренда':'Продажа',ad:0,photos:[],hue:Object.keys(HUES)[Math.floor(Math.random()*6)],art:'living',desc:'Импортировано из таблицы',createdAt:Date.now()}}).filter(function(r){return r.address})}
+function pAvito(t){function num(s){return parseFloat(String(s||'').replace(/[^\d.,]/g,'').replace(',','.'))||0}var pm=t.match(/(\d[\d\s\u00a0]{4,})\s*₽/),am=t.match(/(\d+[.,]?\d*)\s*м/),rm=t.match(/(\d+)\s*[-–]?\s*к/),fm=t.match(/(\d+)\s*\/\s*(\d+)\s*эт/),ad=t.match(/(?:ул\.|улица|пер\.|просп\.|пр-т|бул\.)\s*[А-ЯЁA-Z][а-яёa-z\-\.]+(?:\s|,)?\d+[а-яА-Я]?/);
+return{address:(ad?ad[0].trim():'Адрес уточнить'),price:pm?num(pm[1]):0,area:am?num(am[1]):0,rooms:rm?Math.min(9,parseInt(rm[1],10)||1):1,floor:fm?parseInt(fm[1],10)||1:1,floors:fm?parseInt(fm[2],10)||9:9,status:'В продаже',type:/дом|коттедж/i.test(t)?'Дом':/апартамент/i.test(t)?'Апартаменты':'Квартира',op:/аренд|сдам|найм/i.test(t)?'Аренда':'Продажа',ad:0,photos:[],hue:Object.keys(HUES)[Math.floor(Math.random()*6)],art:'living',desc:t.slice(0,400),createdAt:Date.now()}}
+function buildShare(c,u,objs){var L=[];L.push('🔑 Ключница · подборка для '+c.name);L.push('Ваш риелтор: '+u.name+(u.city?' · '+u.city:''));L.push('');objs.forEach(function(o,i){L.push((i+1)+'. '+o.address);L.push('   '+o.type+' · '+o.area+' м² · '+o.rooms+' комн. · '+o.floor+'/'+o.floors+' эт.');L.push('   '+money(o.price)+(o.op==='Аренда'?' в месяц':''));L.push('   📍 https://yandex.ru/maps/?text='+encodeURIComponent(o.address));L.push('')});L.push('Ответьте на это сообщение — запишу на показ.');return L.join('\n')}
+function openD(k,id){S.drawer={k:k,id:id||null};S.menu=false;S.sheet=false;layer()}
+function closeM(){S.modal=null;S.share=null;S.prev=null;S.callId=null;S.confirm=null;layer()}
+document.addEventListener('click',function(e){if(e.target.closest('[data-stop]')){e.stopPropagation();return}
+var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,id=t.dataset.id,v=t.dataset.v,d=D();
+if(a==='nav'){S.view=v;S.sel.clear();S.menu=false;S.sheet=false;render(true)}
+else if(a==='sheet'){S.sheet=!S.sheet;S.menu=false;layer()}
+else if(a==='menu'){S.menu=!S.menu;S.sheet=false;layer()}
+else if(a==='close'){S.drawer=null;S.modal=null;S.menu=false;S.sheet=false;S.share=null;S.lb=null;S.confirm=null;layer()}
+else if(a==='dclose'){S.drawer=null;layer()}
+else if(a==='mclose'){closeM()}
+else if(a==='sound'){S.sound=!S.sound;render();toast(S.sound?'Звук включён':'Звук выключен','info')}
+else if(a==='bell'){S.modal='notif';S.menu=false;S.sheet=false;layer()}
+else if(a==='install'){S.modal='install';S.menu=false;S.sheet=false;layer()}
+else if(a==='call'){S.callId=id;S.modal='call';layer()}
+else if(a==='copyphone'){var cc=d.clients.find(function(x){return x.id===id});if(cc&&cc.phone){var done=function(){toast('Номер скопирован: '+esc(cc.phone))};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(cc.phone).then(done,function(){fb(cc.phone,done)});else fb(cc.phone,done)}}
+else if(a==='reg'){DB.session=null;S.atab='register';S.aerr='';S.menu=false;S.sheet=false;save();render(true)}
+else if(a==='logout'){DB.session=null;S.atab='login';S.aerr='';S.menu=false;save();render(true)}
+else if(a==='quick'){var qu=DB.users.find(function(x){return x.id===id});if(qu){DB.session=qu.id;S.atab='login';save();render(true);toast('Вы вошли как '+esc(qu.name))}}
+else if(a==='demo'){var dm=DB.users.find(function(u){return u.demo});if(!dm){dm={id:'demo',name:'Демо Риелтор',email:'demo@kluchnica.app',pass:'demo',city:'Екатеринбург',plan:'Ключ',demo:true};DB.users.push(dm);DB.data.demo=demoData()}DB.session='demo';S.view='home';save();render(true);toast('Демо-режим: данные вымышленные','info')}
+else if(a==='atab'){S.atab=v;S.aerr='';render(true)}
+else if(a==='push'){if(!NF){toast('Браузер без push — работают внутренние уведомления и звук','warn');return}NF.requestPermission().then(function(p){if(p==='granted'){notify('system','Уведомления включены','Напоминания о показах придут даже из свёрнутой вкладки.');toast('Push разрешены')}else toast('Разрешение не выдано — напоминания останутся внутри приложения','warn');layer();if(S.view==='home'||S.view==='settings')view()}).catch(function(){toast('Браузер запретил запрос уведомлений','warn')})}
+else if(a==='ptest'){notify('reminder','Тестовое напоминание','Так выглядит капсула-напоминание о показе под Dynamic Island.')}
+else if(a==='nread'){var n=d.notifs.find(function(x){return x.id===id});if(n)n.read=true;save();bell();layer()}
+else if(a==='nall'){d.notifs.forEach(function(n){n.read=true});save();bell();layer()}
+else if(a==='nclear'){d.notifs=[];save();bell();layer();toast('Центр уведомлений очищен','info')}
+else if(a==='nobj'){openD('obj')}
+else if(a==='ncli'){openD('cli')}
+else if(a==='nevt'){openD('evt')}
+else if(a==='ndeal'){openD('deal')}
+else if(a==='oobj'){if(e.target.closest('[data-a="sel"]')||e.target.closest('[data-a="map"]'))return;openD('obj',id)}
+else if(a==='ocli'){if(e.target.closest('[data-a="call"]')||e.target.closest('[data-a="share"]')||e.target.closest('[data-stop]'))return;openD('cli',id)}
+else if(a==='oevt'){if(e.target.closest('[data-a="edone"]'))return;openD('evt',id)}
+else if(a==='odeal'){openD('deal',id)}
+else if(a==='map'){openMap(id)}
+else if(a==='geo'){var go=d.objects.find(function(x){return x.id===id});if(go){go.geo=null;layer();geo(go).then(function(g){go.geo=g||[56.8389,60.6057];save();if(S.modal==='map')layer()})}}
+else if(a==='move'){var arr=d.objects.slice().sort(function(x,y){return x.order-y.order});var ix=arr.findIndex(function(o){return o.id===id});var j=ix+parseInt(t.dataset.dir,10);if(ix>-1&&j>=0&&j<arr.length){var tmp=arr[ix];arr[ix]=arr[j];arr[j]=tmp;arr.forEach(function(o,i){o.order=i});save();view();layer();toast('Порядок обновлён')}else toast('Дальше некуда','info')}
+else if(a==='upphoto'){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=function(){addPhotos(id,inp.files)};inp.click()}
+else if(a==='dphoto'){var po=d.objects.find(function(x){return x.id===id});if(po&&po.photos){po.photos.splice(parseInt(t.dataset.i,10),1);save();view();layer();toast('Фото удалено')}}
+else if(a==='lb'){S.lb={id:id,i:0};layer()}
+else if(a==='lbc'){S.lb=null;layer()}
+else if(a==='lbp'){S.lb.i=Math.max(0,S.lb.i-1);layer()}
+else if(a==='lbn'){var lo=D().objects.find(function(x){return x.id===S.lb.id});S.lb.i=Math.min(picCount(lo)-1,S.lb.i+1);layer()}
+else if(a==='lbg'){S.lb.i=parseInt(v,10);layer()}
+else if(a==='ics'){var ev=d.events.find(function(x){return x.id===id});if(ev){dl('kluchnica-'+ev.date+'.ics',ics(ev),'text/calendar');toast('Событие для родного календаря сохранено')}}
+else if(a==='edone'){var e2=d.events.find(function(x){return x.id===id});if(e2){e2.done=!e2.done;save();view();toast(e2.done?'Выполнено: '+esc(e2.title):'Возвращено в работу')}}
+else if(a==='dnote'){d.notes=d.notes.filter(function(n){return n.id!==id});save();view()}
+else if(a==='sel'){if(S.sel.has(id))S.sel.delete(id);else S.sel.add(id);view()}
+else if(a==='selc'){S.sel.clear();view()}
+else if(a==='fclear'){S.filters={status:'all',op:'all',type:'all'};S.q='';var qi=$('#q');if(qi)qi.value='';view()}
+else if(a==='bdel'){var snap=d.objects.filter(function(o){return S.sel.has(o.id)});d.objects=d.objects.filter(function(o){return!S.sel.has(o.id)});d.clients.forEach(function(c){c.linked=c.linked.filter(function(l){return!S.sel.has(l)})});S.sel.clear();save();view();toast('Удалено объектов: '+snap.length,'err',function(){d.objects=d.objects.concat(snap);save();view();toast('Восстановлено')})}
+else if(a==='fst'){S.filters.status=v;S.sel.clear();view()}
+else if(a==='mode'){S.mode=S.mode==='grid'?'list':'grid';view()}
+else if(a==='sview'){S.modal='sview';layer()}
+else if(a==='aview'){var sv=d.views.find(function(x){return x.id===id});if(sv){S.q=sv.q;S.filters=Object.assign({},sv.filters);S.sort=sv.sort;var q=$('#q');if(q)q.value=S.q;view();toast('Вид «'+esc(sv.name)+'» применён','info')}}
+else if(a==='dview'){d.views=d.views.filter(function(x){return x.id!==id});save();view()}
+else if(a==='day'){S.day=v;view()}
+else if(a==='week'){S.week+=parseInt(v,10);view()}
+else if(a==='today'){S.week=0;S.day=today();view()}
+else if(a==='share'){var c3=d.clients.find(function(x){return x.id===id});if(!c3)return;var wantRent=c3.wish&&c3.wish.op==='Аренда';var wseg=c3.wish&&c3.wish.seg?c3.wish.seg:'Любой';var match=d.objects.filter(function(o){return o.status!=='Снят'&&o.op===(wantRent?'Аренда':'Продажа')&&(wseg==='Любой'||(o.seg||'Вторичка')===wseg)&&(!c3.wish||!c3.wish.budget||o.price<=c3.wish.budget*1.1)});S.share={cid:id,pick:new Set(match.length?match.map(function(o){return o.id}):c3.linked)};S.modal='share';S.drawer=null;layer()}
+else if(a==='stog'){if(S.share.pick.has(id))S.share.pick.delete(id);else S.share.pick.add(id);layer()}
+else if(a==='scopy'){var c4=d.clients.find(function(x){return x.id===S.share.cid}),u=U(),objs=d.objects.filter(function(o){return S.share.pick.has(o.id)});var txt=buildShare(c4,u,objs);var dn=function(){toast('Текст подборки скопирован — вставьте в WhatsApp или Telegram')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(dn,function(){fb(txt,dn)});else fb(txt,dn)}
+else if(a==='ssend'){var c5=d.clients.find(function(x){return x.id===S.share.cid});if(!c5)return;var u5=U(),o5=d.objects.filter(function(o){return S.share.pick.has(o.id)});if(!o5.length){toast('Отметьте хотя бы один объект','warn');return}var t5=buildShare(c5,u5,o5);var done5=function(){notify('share','Подборка отправлена: '+c5.name,'Объектов: '+o5.length+'. Текст передан в мессенджер.');closeM()};if(navigator.share){navigator.share({title:'Ключница · подборка для '+c5.name,text:t5}).then(done5).catch(function(){})}else if(c5.phone){window.open('https://wa.me/'+c5.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(t5),'_blank','noopener');done5()}else if(c5.tg){window.open('https://t.me/'+c5.tg.replace(/^@/,'').replace(/^https?:\/\/t\.me\//i,'')+'?text='+encodeURIComponent(t5),'_blank','noopener');done5()}else{var f5=function(){toast('У клиента нет телефона и соцсети — текст скопирован, вставьте в чат','warn')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t5).then(f5,function(){fb(t5,f5)});else fb(t5,f5)}}
+else if(a==='link'){var c6=d.clients.find(function(x){return x.id===id}),sl=$('#linko');if(c6&&sl&&sl.value){c6.linked.push(sl.value);save();layer();toast('Объект связан с клиентом')}else toast('Сначала добавьте объект в базу','warn')}
+else if(a==='chk'){var x2=d.deals.find(function(z){return z.id===id});if(x2){var i2=parseInt(t.dataset.i,10);x2.checklist[i2].done=!x2.checklist[i2].done;save();layer()}}
+else if(a==='del'){var k=t.dataset.k,arr2=d[k],item=arr2.find(function(x){return x.id===id});if(!item)return;d[k]=arr2.filter(function(x){return x.id!==id});if(k==='objects')d.clients.forEach(function(c){c.linked=c.linked.filter(function(l){return l!==id})});if(k==='clients')d.events.forEach(function(ev3){if(ev3.clientId===id)ev3.clientId=''});S.drawer=null;save();view();layer();toast('Удалено: '+esc(item.address||item.name||item.title),'err',function(){d[k].push(item);save();view();toast('Восстановлено')})}
+else if(a==='ecsv'){ecsv()}
+else if(a==='ejson'){ejson()}
+else if(a==='wipe'){S.confirm={title:'Очистить базу?',text:'Будут удалены все объекты, клиенты, записи календаря и сделки этого аккаунта. Сразу после удаления можно нажать «Отменить».',ok:'Очистить',act:'wipe'};S.modal='confirm';layer()}
+else if(a==='loaddemo'){S.confirm={title:'Загрузить примеры?',text:'В базу добавятся 6 объектов, 5 клиентов, показы и сделки. Это учебные данные — их можно удалить кнопкой «Очистить базу».',ok:'Загрузить',act:'loaddemo'};S.modal='confirm';layer()}
+else if(a==='confyes'){var act=S.confirm&&S.confirm.act;closeM();
+if(act==='wipe'){var backup=JSON.parse(JSON.stringify(d));var e=emptyData();e.notifs=d.notifs;e.tester=d.tester;e.settings=d.settings;DB.data[DB.session]=e;save();render(true);toast('База очищена','err',function(){DB.data[DB.session]=backup;save();render(true);toast('База восстановлена')})}
+else if(act==='loaddemo'){var dm2=demoData();dm2.notifs=d.notifs;dm2.tester=d.tester;dm2.settings=d.settings;DB.data[DB.session]=dm2;save();render(true);toast('Примеры загружены — их можно удалить в любой момент','info')}}
+else if(a==='copylink'){var ln=location.href;var dn3=function(){toast('Ссылка скопирована: отправьте её риелторам')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ln).then(dn3,function(){fb(ln,dn3)});else fb(ln,dn3)}
+else if(a==='shareapp'){var data={title:'Ключница — CRM риелтора',text:'Попробуй CRM для риелтора: объекты, клиенты, показы и напоминания. Создай свой аккаунт — база будет пустой.',url:location.href};if(navigator.share){navigator.share(data).catch(function(){})}else{var dn4=function(){toast('Ссылка скопирована')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(location.href).then(dn4,function(){fb(location.href,dn4)});else fb(location.href,dn4)}}
+else if(a==='ifile'){var inp2=document.createElement('input');inp2.type='file';inp2.accept='.csv,.json,.txt';inp2.onchange=function(){var f=inp2.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var txt=String(rd.result);if(/\.json$/i.test(f.name)){try{var bk=JSON.parse(txt);if(bk&&bk.data){DB.data[DB.session]=normalize(bk.data);save();render(true);toast('Бэкап восстановлен')}else toast('Файл не похож на бэкап Ключницы','err')}catch(er){toast('Файл не похож на бэкап Ключницы','err')}}else{var rows3=pTable(txt);if(rows3.length){S.prev=rows3;S.modal='prev';layer()}else toast('Не нашли ни одной строки с адресом','warn')}};rd.readAsText(f,'utf-8')};inp2.click()}
+else if(a==='ipaste'){S.modal='ipaste';layer()}
+else if(a==='iavito'){S.modal='iavito';layer()}
+else if(a==='iconfirm'){var rows4=S.prev||[];rows4.forEach(function(r,i){d.objects.push(Object.assign({id:uid(),order:d.objects.length+i},r))});S.prev=null;closeM();S.view='objects';render(true);toast('Добавлено объектов: '+rows4.length)}
+else if(a==='undo'){var fn=UNDO[id];if(fn){fn();delete UNDO[id]}var el=document.getElementById(id);if(el)el.remove()}
+else if(a==='tx'){var el2=document.getElementById(id);if(el2)el2.remove();delete UNDO[id]}
+});
+function fb(txt,done){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Не удалось скопировать','warn')}ta.remove()}
+document.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.i==='q'){S.q=e.target.value;if(DB.session&&(S.view==='objects'||S.view==='clients'||S.view==='deals'))view()}});
+document.addEventListener('change',function(e){var t=e.target;
+if(t&&t.name==='role'){var f=t.closest('form[data-f="cli"]');if(f){var w=f.querySelector('[name="wop"]'),sg=f.querySelector('[name="wseg"]');var r=t.value,want=opFor(r);if(w){w.innerHTML='<option selected>'+want+'</option>';w.value=want}if(sg){sg.closest('div').style.display=(r==='Арендатор'||r==='Арендодатель')?'none':''}}return}
+var c=t.dataset?t.dataset.c:null;if(!c)return;var d=D();
+if(c==='fop'){S.filters.op=t.value;view()}
+if(c==='ftype'){S.filters.type=t.value;view()}
+if(c==='sort'){S.sort=t.value;view()}
+if(c==='bstat'&&t.value){d.objects.forEach(function(o){if(S.sel.has(o.id))o.status=t.value});save();toast('Статус обновлён у '+S.sel.size+' объектов');S.sel.clear();view()}
+if(c==='lead'){d.settings.lead=parseInt(t.value,10);save();toast('Напоминания по умолчанию: '+remL(d.settings.lead),'info')}});
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();var k=f.dataset.f,fd=new FormData(f),g=function(n){return(fd.get(n)||'').toString().trim()},d=D();
+if(k==='login'){var u=DB.users.find(function(x){return x.email.toLowerCase()===g('email').toLowerCase()});if(!u||u.pass!==g('pass')){S.aerr='Неверный email или пароль. Создайте аккаунт или откройте демо.';render(true);return}DB.session=u.id;S.view='home';save();render(true);toast('С возвращением, '+esc(u.name.split(' ')[0])+'!');return}
+if(k==='reg'){if(g('pass').length<6){S.aerr='Пароль должен быть не короче 6 символов.';render(true);return}if(DB.users.some(function(x){return x.email.toLowerCase()===g('email').toLowerCase()})){S.aerr='Аккаунт с таким email уже есть — войдите.';render(true);return}var nu={id:uid(),name:g('name'),email:g('email'),pass:g('pass'),city:g('city')||'Екатеринбург',plan:'Ключ',demo:false};DB.users.push(nu);DB.data[nu.id]=emptyData();DB.session=nu.id;S.view='home';save();render(true);toast('Аккаунт создан. База пустая — заполните её своими данными.');return}
+if(k==='note'){d.notes.unshift({id:uid(),text:g('text'),ts:Date.now()});save();view();return}
+if(k==='sview'){d.views.push({id:uid(),name:g('name'),q:S.q,filters:Object.assign({},S.filters),sort:S.sort});save();closeM();view();toast('Вид сохранён');return}
+if(k==='ipaste'){var rows=pTable(g('text'));if(rows.length){S.prev=rows;S.modal='prev';layer()}else toast('Не распознали ни одной строки','warn');return}
+if(k==='iavito'){var txt=g('text');if(!txt){toast('Вставьте текст объявления','warn');return}d.objects.push(Object.assign({id:uid(),order:d.objects.length},pAvito(txt)));save();closeM();S.view='objects';render(true);toast('Объект добавлен из объявления');return}
+if(k==='obj'){var id=f.dataset.id,imp=g('imp'),au=imp?pAvito(imp):{};var data={address:g('address')||(imp?au.address:'')||'',type:g('type'),op:g('op'),price:parseInt(g('price')||au.price||0,10),ad:parseInt(g('ad')||au.ad||0,10),area:parseFloat(g('area')||au.area||0),rooms:parseInt(g('rooms')||au.rooms||1,10),floor:parseInt(g('floor')||au.floor||1,10),floors:parseInt(g('floors')||au.floors||9,10),status:g('status'),seg:g('seg')||'Вторичка',art:g('art'),desc:g('desc')||au.desc||'',hue:Object.keys(HUES)[Math.floor(Math.random()*6)]};if(!data.address){toast('Укажите адрес','warn');return}if(id){Object.assign(d.objects.find(function(x){return x.id===id}),data);toast('Объект обновлён')}else{d.objects.push(Object.assign({id:uid(),photos:[],createdAt:Date.now(),order:d.objects.length},data));toast(imp&&au.price?'Объект создан, данные из объявления разобраны':'Объект добавлен в базу')}save();S.drawer=null;view();layer();return}
+if(k==='cli'){var cid=f.dataset.id,cd={name:g('name'),role:g('role'),phone:g('phone'),tg:g('tg'),email:g('email'),note:g('note'),wish:{budget:parseInt(g('budget')||0,10),rooms:parseInt(g('wrooms')||0,10),op:g('wop'),seg:g('wseg')||'Любой'}};if(cid){Object.assign(d.clients.find(function(x){return x.id===cid}),cd);toast('Клиент обновлён')}else{d.clients.push(Object.assign({id:uid(),createdAt:Date.now(),linked:[]},cd));toast('Клиент добавлен')}save();S.drawer=null;view();layer();return}
+if(k==='evt'){var eid=f.dataset.id,ed={type:g('type'),time:g('time'),title:g('title'),date:g('date'),remind:parseInt(g('remind')||0,10),clientId:g('clientId'),objId:g('objId'),note:g('note')};if(eid){var ev=d.events.find(function(x){return x.id===eid});Object.assign(ev,ed);ev.notified=false;toast('Запись обновлена')}else{d.events.push(Object.assign({id:uid(),done:false,notified:false},ed));toast('Запись добавлена · напоминание '+remL(ed.remind))}save();S.drawer=null;S.day=ed.date;view();layer();return}
+if(k==='deal'){var did=f.dataset.id,dd={title:g('title'),stage:g('stage'),date:g('date'),commission:parseInt(g('commission')||0,10),expenses:parseInt(g('expenses')||0,10)};if(did){Object.assign(d.deals.find(function(x){return x.id===did}),dd);toast('Сделка обновлена')}else{d.deals.push(Object.assign({id:uid(),checklist:[{t:'Аванс',done:false},{t:'Ипотека одобрена',done:false},{t:'Сделка и регистрация',done:false},{t:'Комиссия получена',done:false}]},dd));toast('Сделка создана')}save();S.drawer=null;view();layer();return}
+});
+var DRAG=null;
+document.addEventListener('dragstart',function(e){var t=e.target.closest('[data-drag]');if(!t)return;DRAG=t.dataset.drag;e.dataTransfer.setData('text/plain',DRAG);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',function(e){var t=e.target.closest('[data-drop]');if(!t||!DRAG)return;var dk=DRAG.split(':')[0],tk=t.dataset.drop.split(':')[0];if((dk==='deal'&&tk==='stage')||(dk==='obj'&&tk==='order'&&S.sort==='manual')){e.preventDefault();t.classList.add(dk==='deal'?'over':'dragover')}});
+document.addEventListener('dragleave',function(e){var t=e.target.closest('[data-drop]');if(t)t.classList.remove('over','dragover')});
+document.addEventListener('drop',function(e){var t=e.target.closest('[data-drop]');if(!t||!DRAG)return;e.preventDefault();t.classList.remove('over','dragover');var dp=DRAG.split(':'),tp=t.dataset.drop.split(':'),d=D();if(dp[0]==='deal'&&tp[0]==='stage'){var x=d.deals.find(function(z){return z.id===dp[1]});if(x&&x.stage!==tp[1]){x.stage=tp[1];save();view();toast('Сделка → «'+tp[1]+'»')}}if(dp[0]==='obj'&&tp[0]==='order'&&S.sort==='manual'){var a=d.objects,fr=a.findIndex(function(o){return o.id===dp[1]}),to=a.findIndex(function(o){return o.id===tp[1]});if(fr>-1&&to>-1&&fr!==to){var m=a.splice(fr,1)[0];a.splice(to,0,m);a.forEach(function(o,i){o.order=i});save();view()}}DRAG=null});
+document.addEventListener('dragend',function(){DRAG=null;document.querySelectorAll('.over,.dragover').forEach(function(x){x.classList.remove('over','dragover')})});
+var TX=null;
+document.addEventListener('touchstart',function(e){if(S.lb&&e.target.closest('#lbs'))TX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(S.lb&&TX!==null){var dx=e.changedTouches[0].clientX-TX;var lo=D().objects.find(function(x){return x.id===S.lb.id});var n=lo?picCount(lo):3;if(dx<-40&&S.lb.i<n-1){S.lb.i++;layer()}else if(dx>40&&S.lb.i>0){S.lb.i--;layer()}}TX=null},{passive:true});
+var WX=null;
+document.addEventListener('touchstart',function(e){var w=e.target.closest('.week');if(w)WX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(WX!==null){var dx=e.changedTouches[0].clientX-WX;if(dx<-40){S.week++;view()}else if(dx>40){S.week--;view()}WX=null}},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){S.drawer=null;S.modal=null;S.menu=false;S.sheet=false;S.share=null;S.lb=null;S.confirm=null;layer()}if(S.lb){var lo=D().objects.find(function(x){return x.id===S.lb.id});var n=lo?picCount(lo):3;if(e.key==='ArrowRight'&&S.lb.i<n-1){S.lb.i++;layer()}if(e.key==='ArrowLeft'&&S.lb.i>0){S.lb.i--;layer()}}if(e.key==='/'&&!e.target.matches('input,textarea,select')&&DB.session){e.preventDefault();var q=$('#q');if(q)q.focus()}});
+(function(){try{var c=document.createElement('canvas');c.width=180;c.height=180;var x=c.getContext('2d');x.fillStyle='#ffdb4d';if(x.roundRect){x.beginPath();x.roundRect(0,0,180,180,44);x.fill()}else{x.fillRect(0,0,180,180)}x.strokeStyle='#21201f';x.lineWidth=11;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(48,92);x.lineTo(90,58);x.lineTo(132,92);x.stroke();x.beginPath();x.moveTo(62,88);x.lineTo(62,132);x.lineTo(118,132);x.lineTo(118,88);x.stroke();x.beginPath();x.arc(82,106,10,0,7);x.stroke();x.beginPath();x.moveTo(90,114);x.lineTo(106,130);x.moveTo(98,122);x.lineTo(104,116);x.stroke();var png=c.toDataURL('image/png');var l1=document.createElement('link');l1.rel='apple-touch-icon';l1.href=png;document.head.appendChild(l1);var l2=document.createElement('link');l2.rel='icon';l2.href=png;document.head.appendChild(l2);var man={name:'Ключница — CRM риелтора',short_name:'Ключница',start_url:'.',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:png,sizes:'180x180',type:'image/png'}]};var l3=document.createElement('link');l3.rel='manifest';l3.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l3)}catch(e){}})();
+try{render(true)}catch(err){var f=document.getElementById('fatal'),m=document.getElementById('fmsg');if(f&&m){f.style.display='flex';m.textContent=String(err&&err.message||err)}}
+setTimeout(tick,1500);
+</script>
+</body>
+</html>
